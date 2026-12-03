@@ -11,15 +11,15 @@
 
 | Kelompok | Total | Pass | Fail | Blocked | Not Run |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Black-box dan non-fungsional | 81 | 67 | 9 | 5 | 0 |
+| Black-box dan non-fungsional | 81 | 70 | 9 | 2 | 0 |
 | White box (Vitest, kode terbaru, diperbarui pemilik 22 Nov 2026) | 124 | 116 | 8 | 0 | 0 |
 | Otomasi E2E (Playwright) | 3 | 3 | 0 | 0 | 0 |
 
-* **Pass rate black-box:** 88,2% dari 76 test case yang dieksekusi (67/76), atau 82,7% terhadap seluruh 81.
+* **Pass rate black-box:** 88,6% dari 79 test case yang dieksekusi (70/79), atau 86,4% terhadap seluruh 81.
 * **Usability:** 11 responden, keberhasilan tugas 100%, skor SUS rata-rata 80,0.
 * **Cakupan kode white box:** statement 46,91%, branch 75,12%, function 54,9% pada 9 berkas yang diinstrumentasi.
-* **Blocked (5):** `CRT-10` (pembayaran sungguhan dilarang izin), `SEC-04` (memerlukan data pesanan pelanggan aktif), `PRM-01` sampai `PRM-03` (kode promo uji baru diterima 29 Nov 2026; menunggu eksekusi).
-* **Rencana yang belum dieksekusi** (di luar hitungan): `STT-01`, `STT-02` (Excel, sheet *Rencana Tambahan*), uji API live (`rizzflow-api-live.spec.ts`), dan UAT sign-off pemilik.
+* **Blocked (2):** `CRT-10` (pembayaran sungguhan dilarang izin) dan `SEC-04` (memerlukan data pesanan pelanggan aktif). `PRM-01` sampai `PRM-03` dieksekusi 3 Des 2026 setelah pemilik memberi kode `PROMO11` (29 Nov 2026).
+* **Rencana yang belum dieksekusi** (di luar hitungan): UAT sign-off formal pemilik, dan skrip `rizzflow-api-live.spec.ts` (uji API live dilakukan manual dengan `curl` pada 3 Des 2026). Pada sheet *Uji Tambahan (STT)*: `STT-01` Fail (memperkuat `INC-01`) dan `STT-02` Pass, keduanya dieksekusi 3 Des 2026.
 
 ## 2. Status Temuan (Defect)
 
@@ -45,10 +45,10 @@ Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) ti
 
 | Kriteria | Hasil |
 | :--- | :--- |
-| Test case dieksekusi atau Blocked beralasan | Terpenuhi: 76 dieksekusi, 5 Blocked beralasan, 0 Not Run (white box 124 dieksekusi) |
-| Setiap Fail punya insiden, saran, dan bukti | Sebagian: insiden dan saran lengkap; screenshot `PRD-04`, `CNT-01`, `CNT-02`, `CNT-04`, `REL-01`, `ACC-05` belum ada |
+| Test case dieksekusi atau Blocked beralasan | Terpenuhi: 79 dieksekusi, 2 Blocked beralasan, 0 Not Run (white box 124 dieksekusi) |
+| Setiap Fail punya insiden, saran, dan bukti | Sebagian: insiden dan saran lengkap; screenshot `CNT-01`, `CNT-02`, `CNT-04`, `REL-01` belum ada |
 | Temuan terdokumentasi (severity, prioritas, langkah reproduksi) | Terpenuhi (`Laporan_Defect_RizzFlow.md`, `defect-log.csv`) |
-| Praktisi QA memvalidasi | Sebagian: wawancara 25 Nov 2026 tercatat; Bagian 7 diisi tim; persetujuan pemilik diterima 29 Nov 2026 |
+| Praktisi QA memvalidasi | Sebagian: wawancara 27 Nov 2026 tercatat; seluruh isi wawancara diketik langsung oleh praktisi QA (Maulida Rizki, dipanggil Riris); persetujuan pemilik diterima 29 Nov 2026 |
 | Temuan kritis diperbaiki dan di-retest | Belum (di luar kendali tim penguji) |
 
 ## 4. Keputusan Kesiapan (Rekomendasi Tim QA)
@@ -61,12 +61,13 @@ Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) ti
 
 * Temuan white box berasal dari lingkungan simulasi lokal (kode terbaru yang diperbarui pemilik pada 22 November 2026). Kesamaan kode itu dengan versi yang berjalan di situs live tidak dapat dibuktikan dari lingkungan penguji.
 * Hasil `NAV`, `SRC`, `CRT`, `REL`, `ACC`, `CNT-04`, dan `CNT-05` berasal dari instans lokal dan belum dikonfirmasi di situs live.
+* Katalog situs live bertambah dari 3 menjadi 4 produk setelah 23 Nov 2026; hasil yang menyebut "3 produk" mengacu ke keadaan 23 Nov. Tiga responden SUS (`R02`, `R03`, `R11`) menjawab seragam 5 pada semua butir (skor 50); rata-rata 80,0 memuat ketiganya (91,3 tanpa ketiganya).
 * Tidak diuji: modul admin, uji beban pada situs live, transaksi nyata, dan penetration test aktif (di luar izin).
 
 ## 6. Pelajaran yang Dipetik
 
 1. Catat lingkungan (live atau lokal), tanggal, dan penguji sejak awal eksekusi.
-2. Minta kode promo uji dan izin API read-only sejak awal agar tidak ada test Blocked (keduanya baru diterima 29 Nov 2026).
+2. Minta kode promo uji dan izin API read-only sejak awal agar tidak ada test Blocked (keduanya baru diterima 29 Nov 2026, dieksekusi 3 Des 2026).
 3. Samakan penamaan berkas bukti dengan daftar test case sebelum pengumpulan.
 4. Pisahkan severity (dampak) dari prioritas (urutan perbaikan).
 5. Hasil white box bergantung pada versi kode; jalankan ulang bila pemilik memperbarui kode.
@@ -74,15 +75,10 @@ Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) ti
 ## 7. Rekomendasi Tindak Lanjut dan Tren QA
 
 * Perbaiki prioritas Segera dan Tinggi lebih dulu, lalu jalankan ulang regresi (Playwright dan Vitest) sebagai retest.
-* Jalankan Vitest dan Playwright di CI (`.github/workflows/qa.yml`) agar regresi terdeteksi otomatis (*shift-left*).
+* (Rekomendasi, belum ada di repositori) Jalankan Vitest dan Playwright di CI, misalnya lewat `.github/workflows/qa.yml`, agar regresi terdeteksi otomatis (*shift-left*).
 * Tambahkan pemeriksaan aksesibilitas (`axe-core`) dan *performance budget* Lighthouse ke pipeline.
 * Buat GitHub Issues dari `defect-log.csv` (`create_issues.py`) untuk melacak siklus hidup bug.
 
-## 8. Persetujuan (*Sign-off*)
+## 8. Persetujuan Pemilik
 
-| Peran | Nama | Tanda tangan / Tanggal |
-| :--- | :--- | :--- |
-| Penyusun (Tim Penguji) | | |
-| Peninjau QA Profesional | | |
-| Pemilik Objek Uji | Faris Maulana | Menerima hasil pengujian lewat email, 29 November 2026 pukul 22.13 (`01-rencana-pengujian/bukti-balasan-faris.jpeg`) |
-| Dosen Pengampu | | |
+Pemilik objek uji (Faris Maulana) menerima hasil pengujian lewat email pada 29 November 2026 pukul 22.13 (`01-rencana-pengujian/bukti-balasan-faris.jpeg`). Tidak ada lembar tanda tangan tambahan karena tidak disyaratkan oleh dosen pengampu.

@@ -49,6 +49,9 @@ Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) ti
 
 ---
 
+> **Uji tambahan `STT-01` (3 Desember 2026, situs live):** klik di luar modal juga mengembalikan pengguna ke *Home*; tombol `Esc` tidak menutup modal; tombol Back browser hanya menutup modal detail produk dan tetap di Katalog dengan filter E-Book. Bukti: `evidence/STT-01_*.png`.
+
+
 ### `INC-02` — Metadata Berbagi Sosial Menunjuk ke `localhost:3000` pada Situs Live
 * **Test Case Terkait:** `CNT-01`
 * **Modul:** Konten & Teknis (SEO / Open Graph)

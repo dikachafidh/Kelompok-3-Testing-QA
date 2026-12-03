@@ -103,7 +103,7 @@ test('ACC-05: ukuran target sentuh tombol (+)', async ({ page }) => {
   await page.setViewportSize({ width: 406, height: 792 });
   await buka(page); await klik(page, /Katalog/i);
   await jalankan(page, 'ACC-05', 'target-sentuh', async () => {
-    const tombol = await page.getByRole('button', { name: '+' }).evaluateAll((els) =>
+    const tombol = await page.getByRole('button', { name: /tambah ke keranjang|\+/i }).evaluateAll((els) =>
       els.map((e) => { const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), aria: e.getAttribute('aria-label') }; }));
     return { tombolPlus: tombol };
   });
@@ -139,7 +139,7 @@ for (const [id, q] of [['SRC-01', 'excel'], ['SRC-02', 'zzzqxv'], ['SRC-03', '']
 test('CRT-05: keranjang bertahan setelah muat ulang', async ({ page }) => {
   await buka(page); await klik(page, /Katalog/i);
   await jalankan(page, 'CRT-05', 'setelah-refresh', async () => {
-    await page.getByRole('button', { name: '+' }).first().click(); await page.waitForTimeout(500);
+    await page.getByRole('button', { name: /tambah ke keranjang|\+/i }).first().click(); await page.waitForTimeout(500);
     await page.reload({ waitUntil: 'networkidle' });
     return { adaPenandaKeranjang: /Keranjang/i.test(await page.locator('body').innerText()) };
   });
@@ -182,7 +182,7 @@ test('STT-01: transisi modal detail (tutup lewat X, Esc, area luar, Back)', asyn
 test('STT-02: transisi panel keranjang (tanpa menekan Bayar)', async ({ page }) => {
   await buka(page); await klik(page, /Katalog/i);
   await jalankan(page, 'STT-02', 'keranjang-state', async () => {
-    await page.getByRole('button', { name: '+' }).first().click();
+    await page.getByRole('button', { name: /tambah ke keranjang|\+/i }).first().click();
     await klik(page, /Keranjang/i); await page.waitForTimeout(600);
     const berisi = await page.locator('body').innerText();
     return { keranjangBerisi: /Total Pembayaran|Lanjut/i.test(berisi) };

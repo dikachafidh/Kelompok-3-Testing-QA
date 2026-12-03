@@ -22,7 +22,7 @@ async function bukaKatalog(page: Page) {
   await page.getByText(/Katalog/i).first().click();
 }
 async function tambahProduk(page: Page, kali = 1) {
-  const tambah = page.getByRole('button', { name: '+' }).first();
+  const tambah = page.getByRole('button', { name: /tambah ke keranjang|\+/i }).first();
   for (let i = 0; i < kali; i++) await tambah.click();
 }
 async function bukaKeranjang(page: Page) {
