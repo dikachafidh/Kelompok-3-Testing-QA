@@ -13,7 +13,7 @@ import { test, expect, Page } from '@playwright/test';
  *  - Hasil aktual diisi ke Excel/laporan SETELAH dijalankan; jangan diisi sebelum eksekusi.
  */
 const BASE_URL = 'https://rizzflow-theta.vercel.app';
-const EVID = '../03-evidence-pengujian/evidence';
+const EVID = '../05-bukti-pengujian/evidence';
 const PROMO_VALID = process.env.PROMO_VALID;
 const PROMO_MIN = Number(process.env.PROMO_MIN_SUBTOTAL || 0);
 

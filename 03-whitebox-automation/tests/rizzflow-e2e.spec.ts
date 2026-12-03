@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const BASE_URL = 'https://rizzflow-theta.vercel.app';
-const EVIDENCE_DIR = '../03-evidence-pengujian/automation-whitebox';
+const EVIDENCE_DIR = '../05-bukti-pengujian/automation-whitebox';
 
 test.describe('RizzFlow Automated E2E & Regression Suite (ISO 29119-5)', () => {
   test('AUTO-01: Memuat halaman utama dan memastikan judul RizzFlow tampil', async ({ page }) => {

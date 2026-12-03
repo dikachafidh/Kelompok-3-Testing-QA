@@ -1,0 +1,88 @@
+# Test Closure Report — Pengujian Website RizzFlow
+
+| | |
+| :--- | :--- |
+| **Objek Uji** | RizzFlow — `https://rizzflow-theta.vercel.app/` |
+| **Versi / Tanggal** | 1.0 / 28 November 2026 (selaras dengan README versi 1.6) |
+| **Tim** | Kelompok 3 — Teknik Informatika, Universitas Pamulang |
+| **Rujukan** | `README.md` (laporan utama), `02-test-cases/Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx`, `Laporan_Defect_RizzFlow.md` |
+
+## 1. Ringkasan Eksekusi
+
+| Kelompok | Total | Pass | Fail | Blocked | Not Run |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Black-box dan non-fungsional | 81 | 67 | 9 | 5 | 0 |
+| White box (Vitest, kode terbaru, diperbarui pemilik 22 Nov 2026) | 124 | 116 | 8 | 0 | 0 |
+| Otomasi E2E (Playwright) | 3 | 3 | 0 | 0 | 0 |
+
+* **Pass rate black-box:** 88,2% dari 76 test case yang dieksekusi (67/76), atau 82,7% terhadap seluruh 81.
+* **Usability:** 11 responden, keberhasilan tugas 100%, skor SUS rata-rata 80,0.
+* **Cakupan kode white box:** statement 46,91%, branch 75,12%, function 54,9% pada 9 berkas yang diinstrumentasi.
+* **Blocked (5):** `CRT-10` (pembayaran sungguhan dilarang izin), `SEC-04` (memerlukan data pesanan pelanggan aktif), `PRM-01` sampai `PRM-03` (kode promo uji baru diterima 29 Nov 2026; menunggu eksekusi).
+* **Rencana yang belum dieksekusi** (di luar hitungan): `STT-01`, `STT-02` (Excel, sheet *Rencana Tambahan*), uji API live (`rizzflow-api-live.spec.ts`), dan UAT sign-off pemilik.
+
+## 2. Status Temuan (Defect)
+
+| Severity | Jumlah | ID |
+| :--- | :---: | :--- |
+| Kritis | 2 | `W-01`, `W-05` (bersyarat, bila env simulasi salah) |
+| Tinggi | 2 | `W-02`, `W-03` |
+| Sedang | 9 | `INC-01` s.d. `INC-04`, `INC-09`, `INC-10`, `W-07`, `W-13`, `S-03` |
+| Rendah–Sedang | 1 | `S-01` |
+| Rendah | 7 | `INC-05` s.d. `INC-08`, `W-10`, `W-12`, `S-02` |
+| **Total** | **21** | Seluruh temuan berstatus **New** |
+
+| Prioritas (usulan tim) | Jumlah | ID |
+| :--- | :---: | :--- |
+| Segera | 2 | `W-01`, `W-02` |
+| Tinggi | 4 | `W-03`, `W-05`, `INC-02`, `INC-04` |
+| Sedang | 8 | `W-13`, `W-07`, `INC-01`, `INC-03`, `INC-09`, `INC-10`, `S-03`, `S-01` |
+| Rendah | 7 | `INC-05` s.d. `INC-08`, `W-10`, `W-12`, `S-02` |
+
+Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) tidak lagi terbukti pada kode terbaru dan tidak dihitung. Belum ada *retest* atau status *Closed* untuk temuan lain karena perbaikan berada di tangan pemilik.
+
+## 3. Penilaian terhadap Kriteria Keluar
+
+| Kriteria | Hasil |
+| :--- | :--- |
+| Test case dieksekusi atau Blocked beralasan | Terpenuhi: 76 dieksekusi, 5 Blocked beralasan, 0 Not Run (white box 124 dieksekusi) |
+| Setiap Fail punya insiden, saran, dan bukti | Sebagian: insiden dan saran lengkap; screenshot `PRD-04`, `CNT-01`, `CNT-02`, `CNT-04`, `REL-01`, `ACC-05` belum ada |
+| Temuan terdokumentasi (severity, prioritas, langkah reproduksi) | Terpenuhi (`Laporan_Defect_RizzFlow.md`, `defect-log.csv`) |
+| Praktisi QA memvalidasi | Sebagian: wawancara 25 Nov 2026 tercatat; Bagian 7 diisi tim; persetujuan pemilik diterima 29 Nov 2026 |
+| Temuan kritis diperbaiki dan di-retest | Belum (di luar kendali tim penguji) |
+
+## 4. Keputusan Kesiapan (Rekomendasi Tim QA)
+
+* Alur utama pembeli **layak dipakai secara fungsional** pada skala kecil.
+* **Belum direkomendasikan** meningkatkan volume transaksi sebelum temuan prioritas Segera dan Tinggi (`W-01`, `W-02`, `W-03`, `W-05`) diperbaiki dan di-retest.
+* Pemilik telah menerima hasil pengujian (email 29 November 2026); keputusan kesiapan di atas tetap rekomendasi tim penguji.
+
+## 5. Keterbatasan
+
+* Temuan white box berasal dari lingkungan simulasi lokal (kode terbaru yang diperbarui pemilik pada 22 November 2026). Kesamaan kode itu dengan versi yang berjalan di situs live tidak dapat dibuktikan dari lingkungan penguji.
+* Hasil `NAV`, `SRC`, `CRT`, `REL`, `ACC`, `CNT-04`, dan `CNT-05` berasal dari instans lokal dan belum dikonfirmasi di situs live.
+* Tidak diuji: modul admin, uji beban pada situs live, transaksi nyata, dan penetration test aktif (di luar izin).
+
+## 6. Pelajaran yang Dipetik
+
+1. Catat lingkungan (live atau lokal), tanggal, dan penguji sejak awal eksekusi.
+2. Minta kode promo uji dan izin API read-only sejak awal agar tidak ada test Blocked (keduanya baru diterima 29 Nov 2026).
+3. Samakan penamaan berkas bukti dengan daftar test case sebelum pengumpulan.
+4. Pisahkan severity (dampak) dari prioritas (urutan perbaikan).
+5. Hasil white box bergantung pada versi kode; jalankan ulang bila pemilik memperbarui kode.
+
+## 7. Rekomendasi Tindak Lanjut dan Tren QA
+
+* Perbaiki prioritas Segera dan Tinggi lebih dulu, lalu jalankan ulang regresi (Playwright dan Vitest) sebagai retest.
+* Jalankan Vitest dan Playwright di CI (`.github/workflows/qa.yml`) agar regresi terdeteksi otomatis (*shift-left*).
+* Tambahkan pemeriksaan aksesibilitas (`axe-core`) dan *performance budget* Lighthouse ke pipeline.
+* Buat GitHub Issues dari `defect-log.csv` (`create_issues.py`) untuk melacak siklus hidup bug.
+
+## 8. Persetujuan (*Sign-off*)
+
+| Peran | Nama | Tanda tangan / Tanggal |
+| :--- | :--- | :--- |
+| Penyusun (Tim Penguji) | | |
+| Peninjau QA Profesional | | |
+| Pemilik Objek Uji | Faris Maulana | Menerima hasil pengujian lewat email, 29 November 2026 pukul 22.13 (`01-rencana-pengujian/bukti-balasan-faris.jpeg`) |
+| Dosen Pengampu | | |
