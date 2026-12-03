@@ -39,13 +39,15 @@ async function jalankan(page: Page, id: string, ket: string, fn: () => Promise<R
   }
 }
 const buka = async (p: Page, u = '/') => { await p.goto(BASE + u, { waitUntil: 'networkidle' }); };
-const klik = async (p: Page, re: RegExp) => { await p.getByText(re).first().click(); await p.waitForTimeout(500); };
+// Hanya elemen yang terlihat (navigasi desktop disembunyikan pada lebar HP dan sebaliknya)
+const klik = async (p: Page, re: RegExp) => { await p.getByText(re).filter({ visible: true }).first().click(); await p.waitForTimeout(500); };
 const cari = async (p: Page, q: string) => {
   const box = p.locator('input[type="search"], input[placeholder*="cari" i]').first();
   await box.fill(q); await box.press('Enter'); await p.waitForTimeout(600);
 };
 
-test.describe.configure({ mode: 'serial' });
+// Mode default: bila satu tes gagal, tes berikutnya tetap dijalankan (bukan dilewati)
+test.describe.configure({ mode: 'default' });
 test.use({ viewport: { width: 1366, height: 768 } });
 
 test('CNT-01, CNT-02: metadata berbagi dan judul', async ({ page }) => {

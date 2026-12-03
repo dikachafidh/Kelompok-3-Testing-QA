@@ -1,0 +1,26 @@
+[
+  {
+    "alt": "RizzFlow",
+    "src": "/logo-app.svg?v=5"
+  },
+  {
+    "alt": "RizzFlow",
+    "src": "/logo-app.svg?v=5"
+  },
+  {
+    "alt": "Undangan Pernikahan Digital Eksklusif — Aurelia Editorial (Full Animasi + Panel Mempelai)",
+    "src": "https://oeaxmhcjcvkhvkytlrbl.supabase.co/storage/v1/object/p"
+  },
+  {
+    "alt": "7 Jurus Sakti Kata Sambutan - Siap Pakai Untuk Segala Acara !",
+    "src": "https://oeaxmhcjcvkhvkytlrbl.supabase.co/storage/v1/object/p"
+  },
+  {
+    "alt": "Kumpulan Rumus Matematika SMA",
+    "src": "https://oeaxmhcjcvkhvkytlrbl.supabase.co/storage/v1/object/p"
+  },
+  {
+    "alt": "Template Excel UMKM",
+    "src": "https://oeaxmhcjcvkhvkytlrbl.supabase.co/storage/v1/object/p"
+  }
+]
