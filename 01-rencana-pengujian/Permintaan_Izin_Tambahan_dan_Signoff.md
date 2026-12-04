@@ -24,6 +24,7 @@ Pemilik meninjau ringkasan hasil di `README.md` (Bagian 6 dan 7) dan menyatakan:
 
 Nama pemilik: Faris Maulana  
 Tanggal: 29 / 11 / 2026  
+Status UAT sign-off: **diterima** (balasan email 29 November 2026; tangkapan layar utas email lengkap: `bukti-signoff-permohonan.png` dan `bukti-signoff-penerimaan.png`).
 Pernyataan: "Saya telah menerima hasil pengujian di atas." (balasan email diunggah sebagai `01-rencana-pengujian/bukti-balasan-faris.jpeg`; email permintaan: `bukti-permintaan-email.jpeg`)
 
 ## C. Jawaban pemilik (email balasan, 29 November 2026 pukul 22.13)

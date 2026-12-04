@@ -13,7 +13,8 @@ export const BASE_URL = process.env.RIZZFLOW_URL || 'https://rizzflow-theta.verc
 // ---------- Simple keyword (Antarmuka Uji) ----------
 export async function openPage(page: Page, target: string) {
   const url = /^https?:\/\//.test(target) ? target : BASE_URL + (target.startsWith('/') ? target : '/' + target);
-  await page.goto(url);
+  // domcontentloaded + batas 60 dtk: situs di Vercel bisa lambat pada pemuatan pertama
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
 }
 export async function goBack(page: Page) { await page.goBack(); }
 export async function refreshPage(page: Page) { await page.reload(); }
