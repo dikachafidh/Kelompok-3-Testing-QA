@@ -33,7 +33,6 @@ Kelompok-3-Testing-QA/
 ├── 03-whitebox-automation/      # Playwright (tests/), unit test mandiri, dan whitebox-suite/ (124 test Vitest)
 ├── 04-laporan-defect/           # Laporan_Defect_RizzFlow.md (21 temuan, 20 terbuka), defect-log.csv, Test_Closure_Report, catatan wawancara QA
 ├── 05-bukti-pengujian/          # Screenshot, laporan Lighthouse, bukti usability dan otomasi
-├── KEKURANGAN_PER_ANGGOTA.md    # Rekap hasil kerja dan kekurangan tiap anggota (3 Des 2026)
 └── README.md                    # Laporan pengujian (dokumen utama)
 ```
 
@@ -43,7 +42,7 @@ Kelompok-3-Testing-QA/
 | `02-test-cases/` | Excel 5 sheet: Ringkasan Pengujian, Daftar Test Case (81 *black-box* + 3 E2E), Definisi Keyword (29119-5), Keterlacakan Fitur, Uji Tambahan (STT; `STT-01` Fail dan memperkuat `INC-01`, `STT-02` belum dieksekusi) |
 | `03-whitebox-automation/` | `tests/rizzflow-e2e.spec.ts`, `tests/rizzflow-tambahan.spec.ts`, `tests/capture-evidence.spec.ts` (pengambil screenshot bukti, baca-saja), `tests/rizzflow-api-live.spec.ts` (uji API live, dilewati sampai izin diberikan), `unit-tests/whitebox-promo.test.ts`, `whitebox-suite/` (suite lengkap, lihat `whitebox-suite/README.md`), `package.json` |
 | `04-laporan-defect/` | `Laporan_Defect_RizzFlow.md` (detail tiap temuan), `defect-log.csv` (log bug untuk GitHub Issues), `create_issues.py` (pembuat Issues; dry-run secara bawaan), `Test_Closure_Report_RizzFlow.md` (laporan penutupan), `Wawancara_Validasi_QA_RizzFlow-v2_Terisi.docx` |
-| `05-bukti-pengujian/` | `evidence/` (manual dan lokal), `lighthouse/`, `usb/`, `automation-whitebox/`, `PANDUAN_AMBIL_SCREENSHOT.md` |
+| `05-bukti-pengujian/` | `evidence/` (manual dan lokal), `lighthouse/`, `usb/`, `automation-whitebox/` |
 
 ---
 
@@ -373,6 +372,6 @@ Penilaian jujur terhadap isi repositori per modul. **Selesai** berarti ada artef
 | 13 | Performa | Sebagian | Lighthouse (3 kali), *Slow 4G*, ukuran jaringan (`PRF-01`–`05`) | Uji beban (mis. JMeter) tidak dilakukan (izin) |
 | 14 | Keamanan | Sebagian | `SEC-01`–`03`, white box (`W-01`, `W-03`, `W-05`, `W-13`), `npm audit`, pemetaan OWASP | Tidak ada *penetration test* aktif (izin) |
 | 15 | Manajemen Bug | Selesai | `04-laporan-defect/` (severity, prioritas, siklus hidup, langkah reproduksi, saran) | Status baru *New*; siklus berlanjut setelah pemilik menindaklanjuti |
-| 16 | Dokumentasi Pengujian | Selesai | README (rencana, kriteria masuk/keluar, jadwal, risiko, keterlacakan, laporan), Excel, bukti | bukti gambar hampir lengkap (Bagian 10; langkah di `PANDUAN_AMBIL_SCREENSHOT.md`) |
+| 16 | Dokumentasi Pengujian | Selesai | README (rencana, kriteria masuk/keluar, jadwal, risiko, keterlacakan, laporan), Excel, bukti | bukti gambar hampir lengkap (Bagian 10) |
 
 **Kesimpulan penilaian:** semua 16 modul sudah punya padanan pekerjaan di repositori, dan pengujian inti (rencana, desain, eksekusi black box, non-fungsional, white box, pelaporan temuan) **sudah selesai dan sesuai alur modul**. Yang belum penuh hampir seluruhnya karena batas izin pemilik (uji beban, transaksi nyata, pen-test, API *live*) dan sudah dinyatakan sebagai batasan. Pekerjaan tersisa yang dapat dilakukan tim: menjalankan ulang tes otomatis (opsional), menjalankan ulang tiga hasil lokal pada situs *live*, melengkapi *sign-off* UAT dari pemilik, dan merapikan catatan wawancara.
