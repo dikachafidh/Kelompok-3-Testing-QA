@@ -1,0 +1,172 @@
+{
+  "CNT-01": {
+    "waktu": "2026-12-03T23:44:06.766Z",
+    "status": "ok",
+    "title": "RizzFlow — Toko Produk Digital, E-Book, Template & Layanan Kustom",
+    "ogUrl": "https://rizzflow-theta.vercel.app",
+    "ogImage": "https://rizzflow-theta.vercel.app/logo.jpg",
+    "twImage": "https://rizzflow-theta.vercel.app/logo.jpg",
+    "ogTitle": "RizzFlow — Toko Produk Digital & Layanan Kustom Instan",
+    "twTitle": "RizzFlow — Toko Produk Digital & Layanan Kustom Instan",
+    "menunjukLocalhost": false
+  },
+  "CNT-02": {
+    "waktu": "2026-12-03T23:44:06.767Z",
+    "status": "ok",
+    "konsisten": false
+  },
+  "CNT-04": {
+    "waktu": "2026-12-03T23:44:13.099Z",
+    "status": "ok",
+    "tautanKebijakanDitemukan": [],
+    "jumlahTautan": 18
+  },
+  "REL-01": {
+    "waktu": "2026-12-03T23:44:13.559Z",
+    "status": "ok",
+    "statusHttp": 404,
+    "tautanKeBeranda": 0
+  },
+  "ACC-01": {
+    "waktu": "2026-12-03T23:44:19.404Z",
+    "status": "ok",
+    "jumlahGambar": 6,
+    "tanpaAlt": 0,
+    "altKosong": 0
+  },
+  "ACC-02": {
+    "waktu": "2026-12-03T23:44:19.411Z",
+    "status": "ok",
+    "jumlahH1": 1,
+    "urutan": [
+      "H1: Solusi Produk Digital Instan & Jasa Kustom",
+      "H2: Kategori Pilihan",
+      "H2: Pilihan Terbaik Untukmu",
+      "H3: Undangan Pernikahan Digital Eksklusif — Aurelia Editorial (F",
+      "H3: 7 Jurus Sakti Kata Sambutan - Siap Pakai Untuk Segala Acara ",
+      "H3: Kumpulan Rumus Matematika SMA",
+      "H3: Template Excel UMKM",
+      "H3: Layanan Pembuatan Digital Kustom Sesuai Permintaan"
+    ]
+  },
+  "CNT-05": {
+    "waktu": "2026-12-03T23:44:25.551Z",
+    "status": "ok",
+    "harga": [
+      "Rp250.000",
+      "Rp155.000",
+      "Rp49.000",
+      "Rp6.999",
+      "Rp27.000",
+      "Rp5.000",
+      "Rp99.000",
+      "Rp29.000"
+    ],
+    "semuaTitikRibuan": true
+  },
+  "ACC-05": {
+    "waktu": "2026-12-03T23:44:30.827Z",
+    "status": "ok",
+    "tombolPlus": [
+      {
+        "w": 36,
+        "h": 36,
+        "aria": null
+      },
+      {
+        "w": 36,
+        "h": 36,
+        "aria": null
+      },
+      {
+        "w": 36,
+        "h": 36,
+        "aria": null
+      },
+      {
+        "w": 36,
+        "h": 36,
+        "aria": null
+      }
+    ]
+  },
+  "PRD-04": {
+    "waktu": "2026-12-03T23:44:37.648Z",
+    "status": "ok",
+    "kembaliKeKatalog": true,
+    "url": "https://rizzflow-theta.vercel.app/"
+  },
+  "NAV-01": {
+    "waktu": "2026-12-03T23:44:43.153Z",
+    "status": "ok",
+    "url": "https://rizzflow-theta.vercel.app/"
+  },
+  "NAV-04": {
+    "waktu": "2026-12-03T23:44:48.996Z",
+    "status": "ok",
+    "url": "https://rizzflow-theta.vercel.app/"
+  },
+  "SRC-01": {
+    "waktu": "2026-12-03T23:44:54.962Z",
+    "status": "ok",
+    "cuplikan": "RizzFlow\nHome\nKatalog\nLayanan\nOfficial Store\nKatalog Produk Digital\n\nPilih produk siap pakai, bayar QRIS, dan terima file otomatis via email\n\n2 Produk Tersedia\nTerbaru\nSedang Diskon\nTermurah\nSemua Kategori\nE-Book\nTemplate Excel\nTemplate PPT\nUndangan Digital\nHemat 38%\nUndangan Pernikahan Digital Eksk"
+  },
+  "SRC-02": {
+    "waktu": "2026-12-03T23:45:00.029Z",
+    "status": "ok",
+    "cuplikan": "RizzFlow\nHome\nKatalog\nLayanan\nOfficial Store\nKatalog Produk Digital\n\nPilih produk siap pakai, bayar QRIS, dan terima file otomatis via email\n\n0 Produk Tersedia\nTerbaru\nSedang Diskon\nTermurah\nSemua Kategori\nE-Book\nTemplate Excel\nTemplate PPT\nUndangan Digital\n\nProduk tidak ditemukan\n\nCoba ubah kata ku"
+  },
+  "SRC-03": {
+    "waktu": "2026-12-03T23:45:05.242Z",
+    "status": "ok",
+    "cuplikan": "RizzFlow\nHome\nKatalog\nLayanan\nOfficial Store\nKatalog Produk Digital\n\nPilih produk siap pakai, bayar QRIS, dan terima file otomatis via email\n\n4 Produk Tersedia\nTerbaru\nSedang Diskon\nTermurah\nSemua Kategori\nE-Book\nTemplate Excel\nTemplate PPT\nUndangan Digital\nHemat 38%\nUndangan Pernikahan Digital Eksk"
+  },
+  "SRC-05": {
+    "waktu": "2026-12-03T23:45:10.056Z",
+    "status": "ok",
+    "cuplikan": "RizzFlow\nHome\nKatalog\nLayanan\nOfficial Store\nKatalog Produk Digital\n\nPilih produk siap pakai, bayar QRIS, dan terima file otomatis via email\n\n2 Produk Tersedia\nTerbaru\nSedang Diskon\nTermurah\nSemua Kategori\nE-Book\nTemplate Excel\nTemplate PPT\nUndangan Digital\nHemat 86%\n7 Jurus Sakti Kata Sambutan - Si"
+  },
+  "SRC-06": {
+    "waktu": "2026-12-03T23:45:15.852Z",
+    "status": "ok",
+    "cuplikan": "RizzFlow\nHome\nKatalog\nLayanan\nOfficial Store\nKatalog Produk Digital\n\nPilih produk siap pakai, bayar QRIS, dan terima file otomatis via email\n\n0 Produk Tersedia\nTerbaru\nSedang Diskon\nTermurah\nSemua Kategori\nE-Book\nTemplate Excel\nTemplate PPT\nUndangan Digital\n\nProduk tidak ditemukan\n\nCoba ubah kata ku"
+  },
+  "SRC-07": {
+    "waktu": "2026-12-03T23:45:21.153Z",
+    "status": "ok",
+    "cuplikan": "RizzFlow\nHome\nKatalog\nLayanan\nOfficial Store\nKatalog Produk Digital\n\nPilih produk siap pakai, bayar QRIS, dan terima file otomatis via email\n\n1 Produk Tersedia\nTerbaru\nSedang Diskon\nTermurah\nSemua Kategori\nE-Book\nTemplate Excel\nTemplate PPT\nUndangan Digital\nHemat 81%\nKumpulan Rumus Matematika SMA\n\nE"
+  },
+  "CRT-05": {
+    "waktu": "2026-12-03T23:45:30.503Z",
+    "status": "ok",
+    "adaPenandaKeranjang": true
+  },
+  "CMP-04": {
+    "waktu": "2026-12-03T23:45:47.822Z",
+    "status": "ok",
+    "scrollHorizontalPerLebar": {
+      "375": false,
+      "768": false,
+      "1366": false,
+      "1920": false
+    }
+  },
+  "REL-02": {
+    "waktu": "2026-12-03T23:45:54.646Z",
+    "status": "ok",
+    "halamanMasihTampil": true
+  },
+  "STT-01": {
+    "waktu": "2026-12-03T23:46:02.485Z",
+    "status": "ok-sebagian (X dan area luar: uji manual)",
+    "hasil": {
+      "Esc": "kembali ke Katalog",
+      "Back": "kembali ke Katalog"
+    }
+  },
+  "STT-02": {
+    "waktu": "2026-12-03T23:46:09.592Z",
+    "status": "ok",
+    "keranjangBerisi": true
+  }
+}

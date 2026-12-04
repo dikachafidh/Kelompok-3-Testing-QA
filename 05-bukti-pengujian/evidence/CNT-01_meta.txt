@@ -1,0 +1,8 @@
+{
+  "title": "RizzFlow — Toko Produk Digital, E-Book, Template & Layanan Kustom",
+  "ogUrl": "https://rizzflow-theta.vercel.app",
+  "ogImage": "https://rizzflow-theta.vercel.app/logo.jpg",
+  "twImage": "https://rizzflow-theta.vercel.app/logo.jpg",
+  "ogTitle": "RizzFlow — Toko Produk Digital & Layanan Kustom Instan",
+  "twTitle": "RizzFlow — Toko Produk Digital & Layanan Kustom Instan"
+}

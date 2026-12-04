@@ -3,6 +3,18 @@
 **URL Aplikasi:** `https://rizzflow-theta.vercel.app`  
 **Standar Acuan:** ISO/IEC 25010 (Functional Suitability, Security, dan Accessibility / Usability)  
 
+> **Catatan penomoran (28 November 2026):** berkas ini adalah catatan eksekusi langsung pada situs *live* oleh Dhemes (23 November 2026). Penomoran `CRT`, `SEC`, dan `ACC` di sini lebih dahulu dibuat daripada daftar resmi di `02-test-cases/Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx`, sehingga sebagian ID berbeda. Pemetaannya:
+>
+> | ID di catatan ini | Setara di Excel | Keterangan |
+> | :--- | :--- | :--- |
+> | `CRT-01`, `CRT-02`, `CRT-03`, `CRT-04`, `CRT-06` | `CRT-01`, `CRT-02`, `CRT-03`, `CRT-04`, `CRT-06` | Sama |
+> | `CRT-05` (tambah ulang produk) | `CRT-04` (tambahan) | Excel `CRT-05` adalah keranjang bertahan setelah muat ulang (belum punya bukti live) |
+> | `CRT-07`, `CRT-08`, `CRT-09b` (email `abcd`, kosong, 250 karakter) | `CRT-07` | Validasi email |
+> | `CRT-09a` (email dengan spasi tepi, invoice QRIS) | `CRT-07` dan `CRT-08` | |
+> | `ACC-01` (Lighthouse 96) dan `ACC-02`–`ACC-04` (kontras) | `ACC-04` | Excel `ACC-01` s.d. `ACC-03` adalah alt gambar, heading, dan navigasi keyboard |
+> | `ACC-05` (fokus keyboard, Pass) | `ACC-03` | Excel `ACC-05` adalah ukuran target sentuh tombol `+` (Fail) |
+> | `SEC-01`–`SEC-03` | `SEC-01`–`SEC-03` | Sama (`SEC-02` di sini memeriksa Network dan Console) |
+
 ---
 
 ## Ringkasan Hasil Pengujian
@@ -37,35 +49,35 @@ Pengujian dilakukan untuk memverifikasi kelengkapan fungsional (*Functional Comp
 ### Bukti Screenshot (`CRT-01` – `CRT-09`)
 
 #### CRT-01: Tambah 1 Produk ke Keranjang
-![Bukti CRT-01](./03-evidence-pengujian/evidence/crt-01.png)
+![Bukti CRT-01](./CRT-01.png)
 
 #### CRT-02: Ubah Kuantitas Produk Menjadi 3 Item
-![Bukti CRT-02](./03-evidence-pengujian/evidence/crt-02.png)
+![Bukti CRT-02](./CRT-02.png)
 
 #### CRT-03: Kombinasi Multi-Produk di Keranjang (5 Item)
-![Bukti CRT-03](./03-evidence-pengujian/evidence/crt-03.png)
+![Bukti CRT-03](./CRT-03.png)
 
 #### CRT-04: Kondisi Keranjang Kosong Setelah Item Dihapus
-![Bukti CRT-04](./03-evidence-pengujian/evidence/crt-04.png)
+![Bukti CRT-04](./CRT-04.png)
 
 #### CRT-05: Tambah Ulang Produk ke Keranjang
-![Bukti CRT-05](./03-evidence-pengujian/evidence/crt-05.png)
+![Bukti CRT-05](./CRT-04_tambah-ulang-setelah-kosong.png)
 
 #### CRT-06: Penolakan Halaman Checkout Saat Keranjang Kosong
-![Bukti CRT-06](./03-evidence-pengujian/evidence/crt-06.png)
+![Bukti CRT-06](./CRT-06.png)
 
 #### CRT-07: Validasi Error Format Email (`"abcd"`)
-![Bukti CRT-07](./03-evidence-pengujian/evidence/crt-07.png)
+![Bukti CRT-07](./CRT-07_email-abcd.png)
 
 #### CRT-08: Validasi Error Email Kosong
-![Bukti CRT-08](./03-evidence-pengujian/evidence/crt-08.png)
+![Bukti CRT-08](./CRT-07_email-kosong.png)
 
 #### CRT-09a: Input Email `" a@b.co "` (Trim Spasi & Pembuatan Invoice QRIS)
-![Bukti CRT-09a Proses](./03-evidence-pengujian/evidence/crt-09-loading.png)
-![Bukti CRT-09a Invoice](./03-evidence-pengujian/evidence/crt-09-invoice.png)
+![Bukti CRT-09a Proses](./CRT-08_menyiapkan-qris.png)
+![Bukti CRT-09a Invoice](./CRT-08_qris-invoice.png)
 
 #### CRT-09b: Input Email 250 Karakter (Diterima Tanpa Batas Panjang & Text Overflow)
-![Bukti CRT-09b](./03-evidence-pengujian/evidence/crt-09-250char.png)
+![Bukti CRT-09b](./CRT-07_email-250-karakter.png)
 
 ---
 
@@ -84,13 +96,13 @@ Pengujian dilakukan untuk mengevaluasi aspek *Confidentiality* dan *Integrity* p
 ### Bukti Screenshot (`SEC-01` – `SEC-03`)
 
 #### SEC-01: Verifikasi Protokol HTTPS pada Halaman Utama
-![Bukti SEC-01](./03-evidence-pengujian/evidence/sec-01.png)
+![Bukti SEC-01](./SEC-01_live_halaman-https.png)
 
 #### SEC-02: Pengecekan Network & Console DevTools
-![Bukti SEC-02](./03-evidence-pengujian/evidence/sec-02.png)
+![Bukti SEC-02](./SEC-02_live_devtools-network.png)
 
 #### SEC-03: Uji Karakter Khusus `<>'"&` pada Kolom Pencarian Katalog
-![Bukti SEC-03](./03-evidence-pengujian/evidence/sec-03.png)
+![Bukti SEC-03](./SEC-03.png)
 
 ---
 
@@ -111,16 +123,16 @@ Pengujian dilakukan menggunakan audit otomatis **Google Lighthouse** serta pengu
 ### Bukti Screenshot (`ACC-01` – `ACC-05`)
 
 #### ACC-01 & ACC-02: Skor Lighthouse (96) dan Temuan Kontras Subjudul Katalog
-![Bukti ACC-01 dan ACC-02](./03-evidence-pengujian/evidence/acc-01.png)
+![Bukti ACC-01 dan ACC-02](./ACC-04_lighthouse-skor96-kontras-subjudul.png)
 
 #### ACC-03: Temuan Kontras Deskripsi & Harga Coret Kartu Produk
-![Bukti ACC-03](./03-evidence-pengujian/evidence/acc-02.png)
+![Bukti ACC-03](./ACC-04_kontras-kartu-produk.png)
 
 #### ACC-04: Temuan Kontras Teks Produk Ketiga dan Footer
-![Bukti ACC-04](./03-evidence-pengujian/evidence/acc-03.png)
+![Bukti ACC-04](./ACC-04_kontras-footer.png)
 
 #### ACC-05: Indikator Fokus Keyboard pada Menu Navigasi
-![Bukti ACC-05](./03-evidence-pengujian/evidence/acc-04.png)
+![Bukti ACC-05](./ACC-03_fokus-keyboard.png)
 
 ---
 
