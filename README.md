@@ -30,7 +30,7 @@ Laporan pengujian ini ada di berkas ini (README) dan **tidak memakai dokumen Wor
 Kelompok-3-Testing-QA/
 ├── 01-rencana-pengujian/        # Bukti izin tertulis pemilik objek uji
 ├── 02-test-cases/               # Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx (84 baris + definisi keyword)
-├── 03-whitebox-automation/      # Playwright (tests/), unit test mandiri, dan whitebox-suite/ (124 test Vitest)
+├── 03-whitebox-automation/      # Playwright (tests/), unit test mandiri, dan keywords/, dan whitebox-suite/ (124 test utama + 12 test condition coverage)
 ├── 04-laporan-defect/           # Laporan_Defect_RizzFlow.md (21 temuan, 20 terbuka), defect-log.csv, Test_Closure_Report, catatan wawancara QA
 ├── 05-bukti-pengujian/          # Screenshot, laporan Lighthouse, bukti usability dan otomasi
 └── README.md                    # Laporan pengujian (dokumen utama)
@@ -40,7 +40,7 @@ Kelompok-3-Testing-QA/
 | :--- | :--- |
 | `01-rencana-pengujian/` | `bukti-izin-owner-01.jpeg`, `bukti-izin-owner-02.jpeg`, `Permintaan_Izin_Tambahan_dan_Signoff.md` (permintaan izin tambahan dan lembar sign-off UAT) |
 | `02-test-cases/` | Excel 5 sheet: Ringkasan Pengujian, Daftar Test Case (81 *black-box* + 3 E2E), Definisi Keyword (29119-5), Keterlacakan Fitur, Uji Tambahan (STT; `STT-01` Fail dan memperkuat `INC-01`, `STT-02` belum dieksekusi) |
-| `03-whitebox-automation/` | `tests/rizzflow-e2e.spec.ts`, `tests/rizzflow-tambahan.spec.ts`, `tests/capture-evidence.spec.ts` (pengambil screenshot bukti, baca-saja), `tests/rizzflow-api-live.spec.ts` (uji API live, dilewati sampai izin diberikan), `unit-tests/whitebox-promo.test.ts`, `whitebox-suite/` (suite lengkap, lihat `whitebox-suite/README.md`), `package.json` |
+| `03-whitebox-automation/` | `tests/rizzflow-e2e.spec.ts`, `tests/rizzflow-tambahan.spec.ts`, `tests/capture-evidence.spec.ts` (pengambil screenshot bukti, baca-saja), `tests/keyword-driven.spec.ts` dan `keywords/keywords.ts` (otomasi berbasis keyword), `tests/rizzflow-api-live.spec.ts` (uji API live, dilewati sampai izin diberikan), `unit-tests/whitebox-promo.test.ts`, `whitebox-suite/` (suite lengkap, lihat `whitebox-suite/README.md`), `package.json` |
 | `04-laporan-defect/` | `Laporan_Defect_RizzFlow.md` (detail tiap temuan), `defect-log.csv` (log bug untuk GitHub Issues), `create_issues.py` (pembuat Issues; dry-run secara bawaan), `Test_Closure_Report_RizzFlow.md` (laporan penutupan), `Wawancara_Validasi_QA_RizzFlow-v2_Terisi.docx` |
 | `05-bukti-pengujian/` | `evidence/` (manual dan lokal), `lighthouse/`, `usb/`, `automation-whitebox/` |
 
@@ -230,6 +230,8 @@ Coverage (9 berkas yang diinstrumentasi): *statement* 46,91%, *branch* 75,12%, *
 
 **Otomasi E2E (Playwright, situs *live*):** `AUTO-01` muat beranda, `AUTO-02` sanitasi XSS pencarian, `AUTO-03` proteksi `/checkout` kosong; 3 dari 3 lulus (25 dan 27 November). `tests/rizzflow-tambahan.spec.ts` membantu `QTY-01`, `FLT-01`, `FLT-02`.
 
+**Tambahan 4 Desember 2026 (basis path dan condition coverage).** `condition-coverage.test.ts` menambah 12 test (`CC-P1`–`CC-P5`, `CC-C4T`, `CC-C1T/C2T/C3T`, `CC-W1`–`CC-W5`): empat kondisi atomik `calculatePromoDiscount` diuji benar dan salah (V(G)=5, 5 jalur dasar) dan kondisi `verifyDokuWebhookSignature` diuji gaya MC/DC. Seluruh suite menjadi 136 test: **128 lulus, 8 gagal** (delapan kegagalan yang sama), branch coverage 75,68%. Keluaran: `whitebox-suite/hasil/vitest-run-2026-12-04.txt`. Angka 124 test di bagian lain adalah suite utama.
+
 **Skrip mandiri:** `unit-tests/whitebox-promo.test.ts` menguji salinan `calculatePromoDiscount` (3 test, jalur *basis path*) dan tidak membutuhkan kode sumber RizzFlow.
 
 ### 6.4 Cara menjalankan
@@ -239,6 +241,7 @@ cd 03-whitebox-automation
 npm install
 npm run test:unit      # unit test mandiri (Vitest)
 npm run test:e2e       # Playwright pada situs live
+npm run test:keyword   # test case berbasis keyword (baca-saja, situs live)
 ```
 
 Suite white box lengkap dijalankan di salinan proyek RizzFlow (langkah di `whitebox-suite/README.md`).
@@ -353,25 +356,25 @@ Berkas bukti memakai penamaan `<ID>_<keterangan>.png`. Catatan eksekusi langsung
 
 ## 11. Kesesuaian dengan Modul 1–16
 
-Penilaian jujur terhadap isi repositori per modul. **Selesai** berarti ada artefak dan hasilnya; **Sebagian** berarti ada tetapi masih ada bagian materi yang belum dikerjakan (alasannya dicatat).
+Penilaian jujur terhadap isi repositori per modul. **Selesai** berarti ada artefak dan hasilnya. **Selesai (lingkup izin)** berarti seluruh yang boleh diuji sudah dikerjakan; bagian materi yang tersisa dilarang oleh izin tertulis pemilik. **Sebagian** berarti masih ada bagian yang bisa dikerjakan tetapi belum.
 
 | Pertemuan | Materi | Status | Bukti di repositori | Yang belum / catatan |
 | :---: | :--- | :---: | :--- | :--- |
 | 1 | Pengantar Testing dan QA | Selesai | Bagian 1 dan 4.1–4.2 | - |
 | 2 | Tahapan Testing dan QA | Selesai | Bagian 3 dan 4 | - |
-| 3 | Strategi pengujian (White Box) | Sebagian | Bagian 6.3; `whitebox-suite/` (statement, branch, function coverage; *basis path* + V(G)) | *Basis path* hanya diturunkan penuh untuk `calculatePromoDiscount`; *condition coverage* belum |
-| 4 | Black Box dan Gray Box | Sebagian | Bagian 5; Excel (EP, BVA, *Decision Table*, *Error Guessing*) | *State transition* dan *use case testing* belum dipakai; uji lokal dengan akses kode sebenarnya *gray box* tetapi belum diberi label |
+| 3 | Strategi pengujian (White Box) | Selesai | Bagian 6.3; `whitebox-suite/` (statement, branch, function coverage; *basis path* V(G)=5 dan *condition coverage* `calculatePromoDiscount`; MC/DC `verifyDokuWebhookSignature`; 12 test `CC-*`, hasil `hasil/vitest-run-2026-12-04.txt`) | *Basis path* penuh baru untuk dua fungsi murni di `doku.ts`; fungsi besar lain (mis. `CheckoutPage`) belum |
+| 4 | Black Box dan Gray Box | Selesai | Bagian 5; Excel (EP, BVA, *Decision Table*, *Error Guessing*); *State transition* pada sheet *Uji Tambahan (STT)* (`STT-01`, `STT-02`); *use case* alur beli (`AUTO-01`–`03`, `CRT`) | Uji lokal dengan akses kode sumber pemilik adalah *gray box*; uji di situs *live* tanpa kode adalah *black box* |
 | 5 | Unit Testing | Selesai | 124 test Vitest (116 Pass, 8 Fail) | Komponen React belum punya unit test |
-| 6 | Integration Testing | Sebagian | Test integrasi route, Supabase palsu, *mock* DOKU (stub dan driver) | Belum ada integrasi ke database atau sandbox DOKU nyata (izin) |
+| 6 | Integration Testing | Selesai (lingkup izin) | Test integrasi route, Supabase palsu, *mock* DOKU (stub dan driver) | Belum ada integrasi ke database atau sandbox DOKU nyata (izin) |
 | 7 | Fungsional dan Non-Fungsional | Selesai | Bagian 5 dan 6.2 (ISO 25010) | - |
-| 8 | System Testing | Sebagian | 81 test case sistem (fungsional, usability, kompatibilitas, keamanan dasar) | *Load*, *stress*, dan *recovery testing* tidak dilakukan (di luar izin) |
-| 9 | UAT | Sebagian | Usability 11 responden, SUS 80,0; kriteria penerimaan (6.5) | Lembar sign-off sudah disiapkan; menunggu balasan pemilik |
-| 10 | Otomatisasi | Sebagian | Playwright 3 skrip; Vitest 124 test | Otomasi E2E baru 3 dari 84 baris; *keyword* di Excel belum menjadi lapisan kode otomasi |
-| 11 | Regresi | Sebagian | `AUTO-01`–`03` dua kali; uji ulang pada kode terbaru | *Retest* setelah perbaikan pemilik menunggu perbaikan |
-| 12 | API Testing | Sebagian | Test *route handler* (checkout, promo, orders, webhook, messages) dan uji API live baca-saja dengan `curl` pada 3 Desember 2026 (`/api/orders/ABC-0000` 404, `/api/promo/validate` kode palsu ditolak dan `PROMO11` diterima; bukti `05-bukti-pengujian/automation-whitebox/API-live_curl-promo-orders.png`) | Skrip `rizzflow-api-live.spec.ts` belum dijalankan; uji API lain pada situs live (checkout, webhook) di luar izin |
-| 13 | Performa | Sebagian | Lighthouse (3 kali), *Slow 4G*, ukuran jaringan (`PRF-01`–`05`) | Uji beban (mis. JMeter) tidak dilakukan (izin) |
-| 14 | Keamanan | Sebagian | `SEC-01`–`03`, white box (`W-01`, `W-03`, `W-05`, `W-13`), `npm audit`, pemetaan OWASP | Tidak ada *penetration test* aktif (izin) |
-| 15 | Manajemen Bug | Selesai | `04-laporan-defect/` (severity, prioritas, siklus hidup, langkah reproduksi, saran) | Status baru *New*; siklus berlanjut setelah pemilik menindaklanjuti |
-| 16 | Dokumentasi Pengujian | Selesai | README (rencana, kriteria masuk/keluar, jadwal, risiko, keterlacakan, laporan), Excel, bukti | bukti gambar hampir lengkap (Bagian 10) |
+| 8 | System Testing | Selesai (lingkup izin) | 81 test case sistem (fungsional, usability, kompatibilitas, keamanan dasar) | *Load*, *stress*, dan *recovery testing* tidak dilakukan (di luar izin) |
+| 9 | UAT | Sebagian | Usability 11 responden, SUS 80,0; kriteria penerimaan (6.5) | Lembar sign-off sudah disiapkan; tangkapan layar persetujuan pemilik menyusul |
+| 10 | Otomatisasi | Selesai | Playwright `AUTO-01`–`03` dan 5 test case berbasis *keyword* (`keywords/keywords.ts`, `tests/keyword-driven.spec.ts`); Vitest 136 test | *Keyword* `RemoveFromCart`, `StartCheckout`, `CheckOrderCode` belum dikodekan (checkout di luar izin) |
+| 11 | Regresi | Selesai | `AUTO-01`–`03` dua kali; uji ulang pada kode terbaru; *retest* `CNT-01` setelah pemilik memperbaiki `INC-02` (4 Des 2026, Verified) | *Retest* temuan lain dilakukan setelah pemilik memperbaikinya |
+| 12 | API Testing | Selesai (lingkup izin) | Test *route handler* (checkout, promo, orders, webhook, messages) dan uji API live baca-saja dengan `curl` pada 3 Desember 2026 (`/api/orders/ABC-0000` 404, `/api/promo/validate` kode palsu ditolak dan `PROMO11` diterima; bukti `05-bukti-pengujian/automation-whitebox/API-live_curl-promo-orders.png`) | Skrip `rizzflow-api-live.spec.ts` belum dijalankan; uji API lain pada situs live (checkout, webhook) di luar izin |
+| 13 | Performa | Selesai (lingkup izin) | Lighthouse (3 kali), *Slow 4G*, ukuran jaringan (`PRF-01`–`05`) | Uji beban (mis. JMeter) tidak dilakukan (izin) |
+| 14 | Keamanan | Selesai (lingkup izin) | `SEC-01`–`03`, white box (`W-01`, `W-03`, `W-05`, `W-13`), `npm audit`, pemetaan OWASP | Tidak ada *penetration test* aktif (izin) |
+| 15 | Manajemen Bug | Selesai | `04-laporan-defect/` (severity, prioritas, siklus hidup, langkah reproduksi, saran) | 20 temuan *New*; `INC-02` sudah *Verified* (4 Des 2026); sisanya berlanjut setelah pemilik menindaklanjuti |
+| 16 | Dokumentasi Pengujian | Selesai | README (rencana, kriteria masuk/keluar, jadwal, risiko, keterlacakan, laporan), Excel, bukti | Bukti gambar lengkap untuk seluruh test case yang dieksekusi (Bagian 10) |
 
-**Kesimpulan penilaian:** semua 16 modul sudah punya padanan pekerjaan di repositori, dan pengujian inti (rencana, desain, eksekusi black box, non-fungsional, white box, pelaporan temuan) **sudah selesai dan sesuai alur modul**. Yang belum penuh hampir seluruhnya karena batas izin pemilik (uji beban, transaksi nyata, pen-test, API *live*) dan sudah dinyatakan sebagai batasan. Pekerjaan tersisa yang dapat dilakukan tim: menjalankan ulang tes otomatis (opsional), menjalankan ulang tiga hasil lokal pada situs *live*, melengkapi *sign-off* UAT dari pemilik, dan merapikan catatan wawancara.
+**Kesimpulan penilaian:** semua 16 modul sudah punya padanan pekerjaan di repositori. Lima belas modul berstatus Selesai atau Selesai (lingkup izin); bagian yang tidak dikerjakan di sana (uji beban, *stress*, transaksi nyata, *penetration test*, API *live* untuk checkout dan webhook) dilarang oleh izin tertulis pemilik dan dicatat sebagai batasan. Satu modul masih Sebagian: 9 (UAT), karena bukti tangkapan layar *sign-off* pemilik belum ditambahkan.

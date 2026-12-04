@@ -1,0 +1,286 @@
+ RUN  v3.2.7 <salinan-proyek>
+      Coverage enabled with v8
+stderr | tests/webhook-messages.test.ts > WB-HOOK /api/webhooks/doku > WB-90 missing signature -> 401
+Gagal mengecek status DOKU: TypeError: fetch failed
+[90m    at node:internal/deps/undici/undici:15456:13[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+    at checkDokuOrderStatus [90m(<salinan-proyek>/[39msrc/lib/doku.ts:580:22[90m)[39m
+    at Module.POST [90m(<salinan-proyek>/[39msrc/app/api/webhooks/doku/route.ts:286:36[90m)[39m
+    at [90m<salinan-proyek>/[39mtests/webhook-messages.test.ts:64:13
+    at [90mfile://<salinan-proyek>/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-hooks.js:752:20 {
+  [cause]: Error: getaddrinfo ENOTFOUND api-sandbox.doku.com
+  [90m    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[39m {
+    errno: [33m-3008[39m,
+    code: [32m'ENOTFOUND'[39m,
+    syscall: [32m'getaddrinfo'[39m,
+    hostname: [32m'api-sandbox.doku.com'[39m
+  }
+}
+stderr | tests/webhook-messages.test.ts > WB-HOOK /api/webhooks/doku > WB-91 wrong signature -> 401
+Gagal mengecek status DOKU: TypeError: fetch failed
+[90m    at node:internal/deps/undici/undici:15456:13[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+    at checkDokuOrderStatus [90m(<salinan-proyek>/[39msrc/lib/doku.ts:580:22[90m)[39m
+    at Module.POST [90m(<salinan-proyek>/[39msrc/app/api/webhooks/doku/route.ts:286:36[90m)[39m
+    at [90m<salinan-proyek>/[39mtests/webhook-messages.test.ts:67:13
+    at [90mfile://<salinan-proyek>/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-hooks.js:752:20 {
+  [cause]: Error: getaddrinfo ENOTFOUND api-sandbox.doku.com
+  [90m    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[39m {
+    errno: [33m-3008[39m,
+    code: [32m'ENOTFOUND'[39m,
+    syscall: [32m'getaddrinfo'[39m,
+    hostname: [32m'api-sandbox.doku.com'[39m
+  }
+}
+stderr | tests/webhook-messages.test.ts > WB-HOOK /api/webhooks/doku > WB-93 SIMULATION_BYPASS header rejected when simulation mode is OFF
+Gagal mengecek status DOKU: TypeError: fetch failed
+[90m    at node:internal/deps/undici/undici:15456:13[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+    at checkDokuOrderStatus [90m(<salinan-proyek>/[39msrc/lib/doku.ts:580:22[90m)[39m
+    at Module.POST [90m(<salinan-proyek>/[39msrc/app/api/webhooks/doku/route.ts:286:36[90m)[39m
+    at [90m<salinan-proyek>/[39mtests/webhook-messages.test.ts:74:13
+    at [90mfile://<salinan-proyek>/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-hooks.js:752:20 {
+  [cause]: Error: getaddrinfo ENOTFOUND api-sandbox.doku.com
+  [90m    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[39m {
+    errno: [33m-3008[39m,
+    code: [32m'ENOTFOUND'[39m,
+    syscall: [32m'getaddrinfo'[39m,
+    hostname: [32m'api-sandbox.doku.com'[39m
+  }
+}
+stderr | tests/webhook-messages.test.ts > WB-HOOK /api/webhooks/doku > WB-100 e-mail failure still returns 200 and Telegram note reports failure
+Gagal mengirim email produk: SMTP down
+ ❯ tests/webhook-messages.test.ts (33 tests | 3 failed) 133ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-90 missing signature -> 401 60ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-91 wrong signature -> 401 5ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-92 no DOKU_SECRET_KEY configured -> 401 (fail closed) 1ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-93 SIMULATION_BYPASS header rejected when simulation mode is OFF 5ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-94 SIMULATION_BYPASS accepted when simulation mode is ON (documents prod risk) 24ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-95 valid signature + SUCCESS -> order set PAID, e-mail + Telegram sent 2ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-96 non-SUCCESS status acknowledged, order untouched 1ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-97 missing invoice_number -> 400 1ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-98 unknown order -> 404 1ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-99 already PAID -> idempotent: no update, no e-mail 1ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-100 e-mail failure still returns 200 and Telegram note reports failure 5ms
+   ✓ WB-HOOK /api/webhooks/doku > WB-101 falls back to storage backup items when order_items empty 2ms
+   ✓ WB-HOOK /api/webhooks/doku > DEF-10 malformed JSON (valid signature scheme) must yield 400, not 500 1ms
+   × WB-HOOK /api/webhooks/doku > DEF-11 webhook amount differing from order.final_amount must NOT mark order PAID 6ms
+     → expected true to be false // Object.is equality
+   × WB-HOOK /api/webhooks/doku > DEF-12 replayed webhook with stale Request-Timestamp (2020) must be rejected 1ms
+     → expected 200 to be 401 // Object.is equality
+   ✓ WB-MSG /api/messages GET (public)  > WB-110 public config exposes only safe fields (no bot token / SMTP password) 1ms
+   ✓ WB-MSG /api/messages GET (public)  > WB-111 unknown order code -> 404 0ms
+   ✓ WB-MSG /api/messages GET (public)  > WB-112 no params, no token -> 401 0ms
+   ✓ WB-MSG /api/messages GET (public)  > WB-113 admin token -> 200 and includes secrets for admin UI 1ms
+   ✓ WB-MSG /api/messages POST validation > WB-114 missing name or message -> 400 1ms
+   ✓ WB-MSG /api/messages POST validation > WB-116 custom order via TELEGRAM requires telegram id 1ms
+   ✓ WB-MSG /api/messages POST validation > WB-117 non-custom message requires e-mail 0ms
+   ✓ WB-MSG /api/messages POST validation > WB-119 valid question stored as message BARU 1ms
+   ✓ WB-MSG admin-only verbs > WB-120 PUT without token -> 401 1ms
+   ✓ WB-MSG admin-only verbs > WB-120 PATCH without token -> 401 1ms
+   ✓ WB-MSG admin-only verbs > WB-120 DELETE without token -> 401 0ms
+   ✓ WB-MSG admin-only verbs > WB-121 PATCH with invalid token -> 401 0ms
+   ✓ WB-MSG admin-only verbs > WB-122 PATCH with valid admin token updates a custom order price (>=0) 1ms
+   ✓ WB-MSG custom payment flow > WB-123 GENERATE_CUSTOM_QRIS unknown code -> 404 1ms
+   ✓ WB-MSG custom payment flow > WB-124 GENERATE_CUSTOM_QRIS rejects order not yet SIAP_DIBAYAR 1ms
+   ✓ WB-MSG custom payment flow > DEF-13 [CRITICAL] CONFIRM_CUSTOM_PAYMENT without authentication/gateway proof must be refused (401/403) 1ms
+   ✓ WB-MSG custom payment flow > DEF-14 CONFIRM_CUSTOM_PAYMENT must not unlock an order that is not SIAP_DIBAYAR / has no pending invoice 1ms
+   × WB-MSG custom payment flow > DEF-15 public order-code lookup must not return customer e-mail / telegram id (PII, 9 000 guessable codes) 3ms
+     → expected '{"customOrder":{"id":"c1","order_code…' not to contain 'a@b.co'
+ ❯ tests/checkout-promo-orders.test.ts (45 tests | 5 failed) 96ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "" 9ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a b@c.com" 1ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "abc.com" 1ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@@b.com" 0ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "@b.com" 1ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@bcom" 0ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@.com" 0ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@b." 0ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@-b.com" 1ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@b.com-" 1ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@b..com" 1ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-50 rejects "a@b.c" 1ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-51 accepts valid, trims + lowercases 27ms
+   ✓ WB-CHK checkout: email validation (validateEmailFormat branches) > WB-52 accepts co.id domain 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-53 empty cart -> 400 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-54 items not an array -> 400 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-55 unknown product (DB returns none) -> 400 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-56 item referencing product not returned by DB is skipped -> 400 when none valid 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-57 subtotal = price x qty; quantity <=0 coerced to 1 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-58 valid promo applied, capped at max_discount_amount 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-59 expired promo ignored silently (no discount, still 200) 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-60 100% promo -> free order (Rp0) marked PAID directly 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-61 invoice format INV-<ms>-<3 digits> 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-62 order starts PENDING; admin Telegram notified; backup saved 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-63 DB insert failure -> 500 1ms
+   ✓ WB-CHK checkout: cart, pricing, promo > WB-64 malformed JSON body -> 500 handled (no crash) 1ms
+   × DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-01 non-integer quantity (1.0001) must be rejected/rounded (final_amount must be integer, DB column is INTEGER) 11ms
+     → expected false to be true // Object.is equality
+   × DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-02 absurd quantity must be bounded (e.g. <= 100) 1ms
+     → expected 200 to be 400 // Object.is equality
+   × DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-03 order_items insert columns must exist in supabase/schema.sql 3ms
+     → expected [ 'price_at_purchase' ] to deeply equal []
+   × DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-04 checkout must persist promo_code_used (column exists in schema) 3ms
+     → expected [ 'invoice_number', …(7) ] to include 'promo_code_used'
+   ✓ DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-05 discount in checkout must equal discount shown by /api/promo/validate (same rounding) 1ms
+   ✓ DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-06 max_discount_amount = 0 must behave identically in checkout and validate 1ms
+   ✓ DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-07 upstream payment-gateway error text must not be leaked to the client 1ms
+   ✓ WB-PROMO /api/promo/validate > WB-70 empty code -> valid:false with message 1ms
+   ✓ WB-PROMO /api/promo/validate > WB-71 subtotal 0 / negative -> clamped to 0 1ms
+   ✓ WB-PROMO /api/promo/validate > WB-72 unknown code -> valid:false 1ms
+   ✓ WB-PROMO /api/promo/validate > WB-73 valid code (lower-case input) -> 200 with discount 4ms
+   ✓ WB-PROMO /api/promo/validate > WB-74 DB error -> valid:false (tidak ditemukan) 1ms
+   ✓ WB-PROMO /api/promo/validate > WB-75 malformed JSON -> 500 JSON error body 1ms
+   ✓ WB-PROMO /api/promo/validate > DEF-08 non-numeric subtotal ("abc") must not produce NaN 1ms
+   ✓ WB-ORD /api/orders/[invoice] > WB-80 not found -> 404 1ms
+   ✓ WB-ORD /api/orders/[invoice] > WB-81 PENDING and not yet expired stays PENDING 1ms
+   ✓ WB-ORD /api/orders/[invoice] > WB-82 PENDING past qris_expires_at stays PENDING in simulation mode (status comes from DOKU, not local expiry) 1ms
+   ✓ WB-ORD /api/orders/[invoice] > WB-83 PAID past expiry stays PAID 1ms
+   × WB-ORD /api/orders/[invoice] > DEF-09 public order lookup must not expose full customer e-mail (PII; invoice ids are guessable) 4ms
+     → expected '{"order":{"id":"o1","invoice_number":…' not to contain 'budi@gmail.com'
+stderr | tests/doku.test.ts > WB-DOKU checkDokuOrderStatus > WB-29 non-OK response or network error -> UNKNOWN
+Gagal mengecek status DOKU: Error: net
+    at [90m<salinan-proyek>/[39mtests/doku.test.ts:143:54
+    at mockCall [90m(file://<salinan-proyek>/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:96:15[90m)[39m
+    at spy [90m(file://<salinan-proyek>/[39mnode_modules/[4mtinyspy[24m/dist/index.js:47:80[90m)[39m
+    at checkDokuOrderStatus [90m(<salinan-proyek>/[39msrc/lib/doku.ts:580:28[90m)[39m
+    at [90m<salinan-proyek>/[39mtests/doku.test.ts:144:18
+[90m    at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+    at [90mfile://<salinan-proyek>/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-hooks.js:752:20
+ ✓ tests/doku.test.ts (27 tests) 50ms
+ ✓ tests/condition-coverage.test.ts (12 tests) 6ms
+ ✓ tests/supabase-lib.test.ts (19 tests) 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/checkout-promo-orders.test.ts > DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-01 non-integer quantity (1.0001) must be rejected/rounded (final_amount must be integer, DB column is INTEGER)
+AssertionError: expected false to be true // Object.is equality
+[32m- Expected[39m
+[31m+ Received[39m
+[32m- true[39m
+[31m+ false[39m
+ ❯ tests/checkout-promo-orders.test.ts:138:46
+    136|   it('DEF-01 non-integer quantity (1.0001) must be rejected/rounded (f…
+    137|     const o = (await (await post(body('a@b.com', [{ product_id: 'prod-…
+    138|     expect(Number.isInteger(o.final_amount)).toBe(true);
+       |                                              ^
+    139|   });
+    140|   it('DEF-02 absurd quantity must be bounded (e.g. <= 100)', async () …
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+ FAIL  tests/checkout-promo-orders.test.ts > DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-02 absurd quantity must be bounded (e.g. <= 100)
+AssertionError: expected 200 to be 400 // Object.is equality
+[32m- Expected[39m
+[31m+ Received[39m
+[32m- 400[39m
+[31m+ 200[39m
+ ❯ tests/checkout-promo-orders.test.ts:142:24
+    140|   it('DEF-02 absurd quantity must be bounded (e.g. <= 100)', async () …
+    141|     const res = await post(body('a@b.com', [{ product_id: 'prod-1', qu…
+    142|     expect(res.status).toBe(400);
+       |                        ^
+    143|   });
+    144|   it('DEF-03 order_items insert columns must exist in supabase/schema.…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+ FAIL  tests/checkout-promo-orders.test.ts > DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-03 order_items insert columns must exist in supabase/schema.sql
+AssertionError: expected [ 'price_at_purchase' ] to deeply equal []
+[32m- Expected[39m
+[31m+ Received[39m
+[32m- [][39m
+[31m+ [[39m
+[31m+   "price_at_purchase",[39m
+[31m+ ][39m
+ ❯ tests/checkout-promo-orders.test.ts:152:21
+    150|     const used = Object.keys((ins!.payload as Record<string, unknown>[…
+    151|     const missing = used.filter((k) => !cols.includes(k));
+    152|     expect(missing).toEqual([]);
+       |                     ^
+    153|   });
+    154|   it('DEF-04 checkout must persist promo_code_used (column exists in s…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+ FAIL  tests/checkout-promo-orders.test.ts > DEF-CHK defects exposed by expected-behaviour tests (these FAIL on current code) > DEF-04 checkout must persist promo_code_used (column exists in schema)
+AssertionError: expected [ 'invoice_number', …(7) ] to include 'promo_code_used'
+ ❯ tests/checkout-promo-orders.test.ts:158:48
+    156|     await post(body('a@b.com', undefined, 'HEMAT20'));
+    157|     const ins = state.db.calls.find((c) => c.table === 'orders' && c.o…
+    158|     expect(Object.keys(ins.payload as object)).toContain('promo_code_u…
+       |                                                ^
+    159|   });
+    160|   it('DEF-05 discount in checkout must equal discount shown by /api/pr…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+ FAIL  tests/checkout-promo-orders.test.ts > WB-ORD /api/orders/[invoice] > DEF-09 public order lookup must not expose full customer e-mail (PII; invoice ids are guessable)
+AssertionError: expected '{"order":{"id":"o1","invoice_number":…' not to contain 'budi@gmail.com'
+Expected: [32m"budi@gmail.com"[39m
+Received: [31m"{"order":{"id":"o1","invoice_number":"INV-1","customer_email":"budi@gmail.com","payment_status":"PENDING","qris_expires_at":"2026-12-04T10:54:30.225Z"}}"[39m
+ ❯ tests/checkout-promo-orders.test.ts:245:22
+    243|     state.db = makeDb({ orders: () => ({ data: order(), error: null })…
+    244|     const json = JSON.stringify(await (await get('INV-1')).json());
+    245|     expect(json).not.toContain('budi@gmail.com');
+       |                      ^
+    246|   });
+    247| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+ FAIL  tests/webhook-messages.test.ts > WB-HOOK /api/webhooks/doku > DEF-11 webhook amount differing from order.final_amount must NOT mark order PAID
+AssertionError: expected true to be false // Object.is equality
+[32m- Expected[39m
+[31m+ Received[39m
+[32m- false[39m
+[31m+ true[39m
+ ❯ tests/webhook-messages.test.ts:134:131
+    132|     vi.stubEnv('DOKU_SIMULATION_MODE', 'true');
+    133|     await hook(underpaid, { Signature: 'SIMULATION_BYPASS' });
+    134|     expect(state.db.calls.some((c) => c.op === 'update' && (c.payload …
+       |                                                                                                                                   ^
+    135|   });
+    136|   it('DEF-12 replayed webhook with stale Request-Timestamp (2020) must…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+ FAIL  tests/webhook-messages.test.ts > WB-HOOK /api/webhooks/doku > DEF-12 replayed webhook with stale Request-Timestamp (2020) must be rejected
+AssertionError: expected 200 to be 401 // Object.is equality
+[32m- Expected[39m
+[31m+ Received[39m
+[32m- 401[39m
+[31m+ 200[39m
+ ❯ tests/webhook-messages.test.ts:138:24
+    136|   it('DEF-12 replayed webhook with stale Request-Timestamp (2020) must…
+    137|     const res = await hook(BODY, OLD_TS);
+    138|     expect(res.status).toBe(401);
+       |                        ^
+    139|   });
+    140| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+ FAIL  tests/webhook-messages.test.ts > WB-MSG custom payment flow > DEF-15 public order-code lookup must not return customer e-mail / telegram id (PII, 9 000 guessable codes)
+AssertionError: expected '{"customOrder":{"id":"c1","order_code…' not to contain 'a@b.co'
+Expected: [32m"a@b.co"[39m
+Received: [31m"{"customOrder":{"id":"c1","order_code":"KST-1111","customer_name":"A","customer_email":"a@b.co","project_title":"Web","price":100000,"status":"SIAP_DIBAYAR","payment_status":"UNPAID","file_paths":["f.zip"],"delivery_links":[],"qris_string":null,"invoice_number":null,"admin_note":""},"unlockedFiles":[],"simulation_mode":false}"[39m
+ ❯ tests/webhook-messages.test.ts:225:19
+    223|     mem.orders = [order()];
+    224|     const j = JSON.stringify(await (await msg.GET(new Request('http://…
+    225|     expect(j).not.toContain('a@b.co');
+       |                   ^
+    226|   });
+    227| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+ Test Files  2 failed | 3 passed (5)
+      Tests  8 failed | 128 passed (136)
+   Start at  16:54:28
+   Duration  2.42s (transform 332ms, setup 0ms, collect 494ms, tests 296ms, environment 1ms, prepare 460ms)
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   46.91 |    75.68 |    54.9 |   46.91 |                   
+ ...n/resend-email |       0 |        0 |       0 |       0 |                   
+  route.ts         |       0 |        0 |       0 |       0 | 1-100             
+ app/api/checkout  |   95.01 |    87.14 |     100 |   95.01 |                   
+  route.ts         |   95.01 |    87.14 |     100 |   95.01 | ...61-262,274-276 
+ app/api/messages  |   32.84 |    54.54 |   66.66 |   32.84 |                   
+  route.ts         |   32.84 |    54.54 |   66.66 |   32.84 | ...15-742,752-772 
+ ...ders/[invoice] |   24.42 |    55.55 |     100 |   24.42 |                   
+  route.ts         |   24.42 |    55.55 |     100 |   24.42 | ...48-155,160-163 
+ .../orders/manage |       0 |        0 |       0 |       0 |                   
+  route.ts         |       0 |        0 |       0 |       0 | 1-86              
+ ...promo/validate |   80.48 |    73.33 |     100 |   80.48 |                   
+  route.ts         |   80.48 |    73.33 |     100 |   80.48 | 51-58,61-68       
+ .../webhooks/doku |   59.38 |    73.11 |   83.33 |   59.38 |                   
+  route.ts         |   59.38 |    73.11 |   83.33 |   59.38 | ...98-499,532-537 
+ lib               |   43.06 |    86.46 |   43.33 |   43.06 |                   
+  doku.ts          |   46.23 |    84.09 |   57.14 |   46.23 | ...65,600-601,608 
+  supabase.ts      |   38.63 |    91.11 |   31.25 |   38.63 | 11-14,252-500     
+-------------------|---------|----------|---------|---------|-------------------

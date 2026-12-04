@@ -1,12 +1,13 @@
 {
   "name": "rizzflow-qa-automation",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Otomasi pengujian RizzFlow: E2E Playwright (situs live) dan unit test white box Vitest",
   "scripts": {
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run unit-tests/",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:keyword": "playwright test tests/keyword-driven.spec.ts"
   },
   "license": "ISC",
   "devDependencies": {

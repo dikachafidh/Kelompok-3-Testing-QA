@@ -1,0 +1,21 @@
+
+ RUN  v3.2.7 <salinan-proyek>
+
+ ✓ tests/condition-coverage.test.ts > CC calculatePromoDiscount (basis path V(G)=5 + condition coverage) > CC-P1 jalur dasar: semua kondisi truthy, safeMax>0 dan diskon melewati batas 3ms
+ ✓ tests/condition-coverage.test.ts > CC calculatePromoDiscount (basis path V(G)=5 + condition coverage) > CC-P2 C4 FALSE: batas 0 -> tanpa batas maksimum 0ms
+ ✓ tests/condition-coverage.test.ts > CC calculatePromoDiscount (basis path V(G)=5 + condition coverage) > CC-P3 C1 FALSE: subtotal NaN/0 -> dianggap 0 0ms
+ ✓ tests/condition-coverage.test.ts > CC calculatePromoDiscount (basis path V(G)=5 + condition coverage) > CC-P4 C2 FALSE: persen NaN/0 -> dianggap 0, tanpa diskon 0ms
+ ✓ tests/condition-coverage.test.ts > CC calculatePromoDiscount (basis path V(G)=5 + condition coverage) > CC-P5 C3 FALSE: batas NaN -> dianggap 0 (tanpa batas) 0ms
+ ✓ tests/condition-coverage.test.ts > CC calculatePromoDiscount (basis path V(G)=5 + condition coverage) > CC-C4T diskon mentah lebih kecil dari batas (Math.min memilih diskon mentah) 0ms
+ ✓ tests/condition-coverage.test.ts > CC calculatePromoDiscount (basis path V(G)=5 + condition coverage) > CC-C1T/C2T/C3T semua kondisi truthy sekaligus 0ms
+ ✓ tests/condition-coverage.test.ts > CC verifyDokuWebhookSignature (condition coverage / MC-DC) > CC-W1 clientId kosong (D1a TRUE) -> false 0ms
+ ✓ tests/condition-coverage.test.ts > CC verifyDokuWebhookSignature (condition coverage / MC-DC) > CC-W2 secretKey kosong (D1b TRUE, clientId ada) -> false 0ms
+ ✓ tests/condition-coverage.test.ts > CC verifyDokuWebhookSignature (condition coverage / MC-DC) > CC-W3 keduanya ada, tanda tangan benar -> true 1ms
+ ✓ tests/condition-coverage.test.ts > CC verifyDokuWebhookSignature (condition coverage / MC-DC) > CC-W4 keduanya ada, tanda tangan salah -> false 0ms
+ ✓ tests/condition-coverage.test.ts > CC verifyDokuWebhookSignature (condition coverage / MC-DC) > CC-W5 badan permintaan diubah -> tanda tangan tidak lagi cocok 0ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  16:54:27
+   Duration  393ms (transform 103ms, setup 0ms, collect 109ms, tests 10ms, environment 0ms, prepare 81ms)
+
