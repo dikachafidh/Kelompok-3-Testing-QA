@@ -13,14 +13,14 @@
 
 ---
 
-## 📊 Ringkasan Temuan Keseluruhan (21 Temuan Terbuka)
+## 📊 Ringkasan Temuan Keseluruhan (21 Temuan Tercatat: 20 Terbuka, 1 Verified)
 
 | Kategori Pengujian | Rentang ID | Jumlah Terbuka | Sebaran Severity | Status |
 | :--- | :--- | :---: | :--- | :---: |
-| **Insiden Black-Box & Non-Fungsional** | `INC-01` – `INC-10` | 10 | Sedang (6), Rendah (4) | Open |
+| **Insiden Black-Box & Non-Fungsional** | `INC-01` – `INC-10` | 10 (9 terbuka, `INC-02` Verified) | Sedang (6), Rendah (4) | 9 Open, 1 Verified |
 | **Temuan White-Box (Unit & API Test)** | `W-01`, `W-02`, `W-03`, `W-05`, `W-07`, `W-10`, `W-12`, `W-13` | 8 | Kritis (1), Kritis bila env salah (1), Tinggi (2), Sedang (2), Rendah (2) | Open |
 | **Temuan Analisis Statis Kode** | `S-01` – `S-03` | 3 | Sedang (1), Rendah–Sedang (1), Rendah (1) | Open |
-| **Total Temuan Terbuka** | | **21** | **Kritis (1+1 bersyarat), Tinggi (2), Sedang (9), Rendah–Sedang (1), Rendah (7)** | **Open** |
+| **Total Temuan Tercatat** | | **21** (20 terbuka + 1 Verified) | **Kritis (1+1 bersyarat), Tinggi (2), Sedang (9; 8 terbuka), Rendah–Sedang (1), Rendah (7)** | **20 Open, 1 Verified** |
 
 Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) tidak lagi terbukti pada kode terbaru (diperbarui pemilik pada 22 November 2026); lihat Bagian 2.
 
@@ -57,7 +57,7 @@ Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) ti
 * **Modul:** Konten & Teknis (SEO / Open Graph)
 * **Severity:** Sedang
 * **Prioritas:** Tinggi
-* **Status (siklus hidup bug):** New (dilaporkan ke pemilik, menunggu penugasan)
+* **Status (siklus hidup bug):** **Verified** (diperbaiki pemilik; diuji ulang tim pada 4 Des 2026: `og:url` = `https://rizzflow-theta.vercel.app`, `og:image` dan `twitter:image` = `https://rizzflow-theta.vercel.app/logo.jpg`; bukti `evidence/CNT-01_og-url.png`, `CNT-01_og-image.png`, `CNT-01_twitter-image.png`). Temuan awal 23 Nov 2026 tetap dicatat di bawah.
 * **Deskripsi Masalah:** Tag metadata `og:url`, `og:image`, dan `twitter:image` pada situs produksi masih mengarah ke alamat pengembangan lokal (`http://localhost:3000`).
 * **Langkah Reproduksi:**
   1. Buka situs *live* `https://rizzflow-theta.vercel.app/`.
@@ -243,7 +243,7 @@ Dijalankan ulang pada salinan kode terbaru (Next.js `16.4.4`, TypeScript `5`, ES
 
 **Skala severity** mengikuti pembagian modul manajemen bug: Kritis (Critical: sistem atau data terancam), Tinggi (Major: fitur utama salah), Sedang (Moderate: fitur tertentu terganggu), Rendah (Minor dan Trivial: kecil atau kosmetik). **Prioritas** adalah urutan perbaikan yang kami usulkan dengan mempertimbangkan dampak ke pembeli dan mudahnya perbaikan; keputusan akhir ada pada pemilik.
 
-**Siklus hidup yang dipakai:** New (dilaporkan) -> Assigned -> Fixed -> Test (diuji ulang oleh tim) -> Verified -> Closed; cabang Reopen, Rejected, Deferred, dan Not Reproducible. Seluruh temuan saat ini berstatus **New** karena pemilik belum menindaklanjuti; pengujian ulang (*retest*) dilakukan setelah pemilik memperbaiki.
+**Siklus hidup yang dipakai:** New (dilaporkan) -> Assigned -> Fixed -> Test (diuji ulang oleh tim) -> Verified -> Closed; cabang Reopen, Rejected, Deferred, dan Not Reproducible. Dua puluh temuan berstatus **New**; `INC-02` sudah diperbaiki pemilik dan **Verified** setelah diuji ulang tim pada 4 Des 2026. Temuan lain di-*retest* setelah pemilik memperbaikinya.
 
 | ID | Severity | Prioritas | Status | Dugaan penyebab utama |
 | :--- | :---: | :---: | :---: | :--- |
@@ -253,7 +253,7 @@ Dijalankan ulang pada salinan kode terbaru (Next.js `16.4.4`, TypeScript `5`, ES
 | `W-05` | Kritis (bersyarat) | Tinggi | New | Mode simulasi dapat aktif di produksi bila env salah |
 | `W-13` | Sedang | Sedang | New | Tidak ada batas usia `Request-Timestamp` |
 | `W-07` | Sedang | Sedang | New | Validasi jumlah barang hanya angka positif |
-| `INC-02` | Sedang | Tinggi | New | Variabel URL situs belum diatur untuk produksi |
+| `INC-02` | Sedang | Tinggi | **Verified** (4 Des 2026) | Variabel URL situs belum diatur untuk produksi (sudah diperbaiki pemilik) |
 | `INC-04` | Sedang | Tinggi | New | Halaman kebijakan belum dibuat |
 | `INC-01`, `INC-03`, `INC-09`, `INC-10`, `S-03` | Sedang | Sedang | New | Perilaku tutup detail, warna teks, gambar tidak dikompres, fungsi terlalu besar |
 | `S-01` | Rendah–Sedang | Sedang | New | `setState` di dalam `useEffect` |

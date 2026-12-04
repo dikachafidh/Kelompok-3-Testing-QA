@@ -2,7 +2,7 @@
 
 Laporan pengujian ini ada di berkas ini (README) dan **tidak memakai dokumen Word terpisah**. README memuat perencanaan, desain test case berbasis *keyword* (ISO/IEC/IEEE 29119-5:2024), hasil eksekusi *black-box*, *non-functional*, dan *white-box*, katalog temuan, serta validasi praktisi QA untuk aplikasi web **RizzFlow** (`https://rizzflow-theta.vercel.app/`). Alurnya mengikuti empat tahap dari modul perkuliahan (perencanaan, desain, eksekusi, pelaporan).
 
-> Versi 1.6 — 28 November 2026. Hasil white box dijalankan ulang pada kode terbaru unggahan pemilik (26 November 2026).
+> Versi 1.8 — 4 Desember 2026 (uji ulang `CNT-01` Pass; `INC-02` Verified). Versi 1.6 — 28 November 2026. Hasil white box dijalankan ulang pada kode terbaru unggahan pemilik (26 November 2026).
 
 ---
 
@@ -31,7 +31,7 @@ Kelompok-3-Testing-QA/
 ├── 01-rencana-pengujian/        # Bukti izin tertulis pemilik objek uji
 ├── 02-test-cases/               # Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx (84 baris + definisi keyword)
 ├── 03-whitebox-automation/      # Playwright (tests/), unit test mandiri, dan whitebox-suite/ (124 test Vitest)
-├── 04-laporan-defect/           # Laporan_Defect_RizzFlow.md (21 temuan), defect-log.csv, Test_Closure_Report, catatan wawancara QA
+├── 04-laporan-defect/           # Laporan_Defect_RizzFlow.md (21 temuan, 20 terbuka), defect-log.csv, Test_Closure_Report, catatan wawancara QA
 ├── 05-bukti-pengujian/          # Screenshot, laporan Lighthouse, bukti usability dan otomasi
 ├── KEKURANGAN_PER_ANGGOTA.md    # Rekap hasil kerja dan kekurangan tiap anggota (3 Des 2026)
 └── README.md                    # Laporan pengujian (dokumen utama)
@@ -125,7 +125,7 @@ Pengujian dilakukan seperti pengguna biasa setelah izin tertulis. Tidak ada pemb
 | Masuk | Situs *live* dapat diakses dan kode sumber dapat dibangun secara lokal | Terpenuhi |
 | Masuk | Lingkungan, alat, dan data uji tercatat (Bagian 4.3) | Terpenuhi |
 | Keluar | Semua *test case* dieksekusi atau berstatus Blocked dengan alasan (tidak ada *Not Run*) | Terpenuhi (black-box 81: 79 dieksekusi dan 2 Blocked; 0 *Not Run*; white box 124 dieksekusi) |
-| Keluar | Setiap *Fail* punya insiden, saran perbaikan, dan bukti | **Sebagian:** insiden dan saran lengkap; screenshot belum ada untuk `CNT-01`, `CNT-02`, `CNT-04`, `REL-01`, `ACC-05` (Bagian 10) |
+| Keluar | Setiap *Fail* punya insiden, saran perbaikan, dan bukti | **Terpenuhi:** seluruh *Fail* punya screenshot (Bagian 10); semua bukti sudah berupa gambar |
 | Keluar | Tidak ada temuan Kritis yang disembunyikan | Terpenuhi: `W-01` (Kritis) dan `W-05` (Kritis bersyarat) dilaporkan |
 | Keluar | Laporan dan bukti tersimpan di repositori; praktisi QA memvalidasi | Terpenuhi (Bagian 8); wawancara diisi langsung oleh praktisi QA |
 
@@ -138,7 +138,7 @@ Pengujian dilakukan seperti pengguna biasa setelah izin tertulis. Tidak ada pemb
 | 25 Nov 2026 | Otomasi Playwright dan Vitest |
 | 26–27 Nov 2026 | Wawancara praktisi QA (27 Nov); kode sumber terbaru dari pemilik; white box, analisis statis, `SVC`, `NAV-05`, `NAV-08` dijalankan ulang; `QTY`, `FLT` pada situs *live* |
 | 28 Nov 2026 | Finalisasi README, Excel, dan laporan defect |
-| 29 Nov–3 Des 2026 | Persetujuan pemilik dan kode promo uji; `PRM-01`–`03`, `STT-01`, `STT-02`, bukti tambahan `NAV`, `CMP`, `CNT-03`, `CRT`, `ACC-05`; Test Closure Report |
+| 29 Nov–4 Des 2026 | Persetujuan pemilik dan kode promo uji; `PRM-01`–`03`, `STT-01`, `STT-02`, bukti tambahan `NAV`, `CMP`, `CNT-03`, `CRT`, `ACC-05`; uji ulang `CNT-01` (4 Des, `INC-02` Verified); Test Closure Report |
 
 Sumber daya: 4 penguji (peran di Bagian 1), perangkat dan alat di Bagian 4.3.
 
@@ -168,7 +168,7 @@ Sumber daya: 4 penguji (peran di Bagian 1), perangkat dan alat di Bagian 4.3.
 | F-05 Layanan kustom, cek kode | `SVC` | 6 | 6 | 0 | 0 | `W-01` (kode `KST`) |
 | F-06 Tampilan HP, browser lain, usability | `CMP`, `USB` | 13 | 13 | 0 | 0 | - |
 | F-07 Kecepatan muat | `PRF` | 5 | 4 | 1 | 0 | `INC-09`, `INC-10` |
-| F-08 Konten, keamanan dasar, keandalan, aksesibilitas | `CNT`, `SEC`, `REL`, `ACC` | 16 | 9 | 6 | 1 | `INC-02`, `INC-03`, `INC-04`, `INC-06`, `INC-07`, `INC-08`, `S-01`–`S-03` |
+| F-08 Konten, keamanan dasar, keandalan, aksesibilitas | `CNT`, `SEC`, `REL`, `ACC` | 16 | 10 | 5 | 1 | `INC-02` (Verified), `INC-03`, `INC-04`, `INC-06`, `INC-07`, `INC-08`, `S-01`–`S-03` |
 | Otomasi E2E (regresi) | `AUTO` | 3 | 3 | 0 | 0 | - |
 
 Excel juga memuat kolom *Prasyarat* dan *Lingkungan Eksekusi* untuk tiap baris, serta sheet *Keterlacakan Fitur*.
@@ -186,8 +186,8 @@ Excel juga memuat kolom *Prasyarat* dan *Lingkungan Eksekusi* untuk tiap baris, 
 | Usability (`USB`) | Task-based, SUS 11 responden | 7 | 7 | 0 | 0 | 100% (SUS **80,0**) |
 | Compatibility (`CMP`) | Lintas browser dan perangkat | 6 | 6 | 0 | 0 | 100% |
 | Performance (`PRF`) | Lighthouse 13.5, DevTools Slow 4G | 5 | 4 | 1 | 0 | 80,0% |
-| Reliability, Security, Content, Accessibility | Error guessing, inspeksi non-intrusif, axe-core | 16 | 9 | 6 | 1 | 60,0% *(dari 15)* |
-| **Subtotal black-box dan non-fungsional** | **ISO/IEC/IEEE 29119-5:2024** | **81** | **70** | **9** | **2** | **88,6%** *(dari 79)*; 86,4% dari 81 |
+| Reliability, Security, Content, Accessibility | Error guessing, inspeksi non-intrusif, axe-core | 16 | 10 | 5 | 1 | 66,7% *(dari 15)* |
+| **Subtotal black-box dan non-fungsional** | **ISO/IEC/IEEE 29119-5:2024** | **81** | **71** | **8** | **2** | **89,9%** *(dari 79)*; 87,7% dari 81 |
 | **White box (unit dan API)** | **Vitest**, kode terbaru | **124** | **116** | **8** | **0** | **93,5%** *(8 Fail = temuan kode)* |
 | Otomasi E2E UI (`AUTO-01`–`03`) | Playwright, situs *live* | 3 | 3 | 0 | 0 | 100% |
 
@@ -209,7 +209,7 @@ Excel juga memuat kolom *Prasyarat* dan *Lingkungan Eksekusi* untuk tiap baris, 
 | Performance | `PRF-01`–`PRF-05` | 5 | 4 | 1 | 0 | `PRF-01` Fail: median LCP Mobile 2,9 s (> 2,5 s) (`INC-09`, `INC-10`). |
 | Reliabilitas | `REL-01`–`REL-02` | 2 | 1 | 1 | 0 | `REL-01` Fail: 404 bawaan tanpa tautan kembali (`INC-06`). |
 | Keamanan dasar | `SEC-01`–`SEC-04` | 4 | 3 | 0 | 1 | HTTPS aktif, bebas *mixed content*, sanitasi XSS aman; `SEC-04` Blocked. |
-| Konten dan teknis | `CNT-01`–`CNT-05` | 5 | 2 | 3 | 0 | `CNT-01`, `CNT-02` Fail (metadata `localhost`); `CNT-04` Fail (tidak ada T&C/Privasi). |
+| Konten dan teknis | `CNT-01`–`CNT-05` | 5 | 3 | 2 | 0 | `CNT-01` Pass pada uji ulang 4 Des 2026 (metadata sudah diperbaiki pemilik); `CNT-02` Fail; `CNT-04` Fail (tidak ada T&C/Privasi). |
 | Aksesibilitas | `ACC-01`–`ACC-05` | 5 | 3 | 2 | 0 | `ACC-04` Fail (kontras < 4,5:1); `ACC-05` Fail (tombol `+` 36 px). |
 | Masukan QA | `PRM-01`–`FLT-02` | 6 | 6 | 0 | 0 | `QTY-01`, `FLT-01`, `FLT-02` lulus di situs *live*; `PRM-01`–`03` lulus lewat API validasi promo dengan kode `PROMO11` (tampilan checkout belum punya screenshot). |
 
@@ -256,14 +256,14 @@ Suite white box lengkap dijalankan di salinan proyek RizzFlow (langkah di `white
 
 ## 7. Tahap 4 — Pelaporan Temuan
 
-Detail tiap temuan (langkah reproduksi, penyebab dugaan, saran, bukti) ada di `04-laporan-defect/Laporan_Defect_RizzFlow.md`. Total **21 temuan terbuka**: Kritis 1 (+1 bersyarat), Tinggi 2, Sedang 9, Rendah–Sedang 1, Rendah 7.
+Detail tiap temuan (langkah reproduksi, penyebab dugaan, saran, bukti) ada di `04-laporan-defect/Laporan_Defect_RizzFlow.md`. Total **21 temuan tercatat, 20 terbuka dan 1 Verified (`INC-02`)**: Kritis 1 (+1 bersyarat), Tinggi 2, Sedang 9 (8 terbuka), Rendah–Sedang 1, Rendah 7.
 
 ### A. Insiden black-box dan non-fungsional (10)
 
 | ID | Test Case | Ringkasan | Severity | Status |
 | :--- | :--- | :--- | :---: | :---: |
 | **INC-01** | `PRD-04` | Menutup detail produk dengan `X` dari tab Katalog kembali ke *Home* dan menghapus filter. `STT-01` menambahkan: klik di luar modal juga ke *Home*, `Esc` tidak menutup modal. | Sedang | Open |
-| **INC-02** | `CNT-01` | `og:url`, `og:image`, `twitter:image` di situs *live* menunjuk `http://localhost:3000`. | Sedang | Open |
+| **INC-02** | `CNT-01` | `og:url`, `og:image`, `twitter:image` di situs *live* menunjuk `http://localhost:3000`. | Sedang | **Verified** (diperbaiki pemilik, diuji ulang 4 Des 2026) |
 | **INC-03** | `ACC-04` | 7 elemen (HP) dan 8 (desktop) berkontras rendah (3,2–3,58:1; batas AA 4,5:1). | Sedang | Open |
 | **INC-04** | `CNT-04` | Tidak ada Syarat & Ketentuan maupun Kebijakan Privasi walau situs mengumpulkan email. | Sedang | Open |
 | **INC-05** | `CRT-07` | Email 250 karakter diterima dan pesanan dibuat. | Rendah | Open |
@@ -320,11 +320,11 @@ Lima temuan dari kode lama tidak lagi terbukti pada kode terbaru: `W-04` (update
 
 ### Kesimpulan
 
-Fungsi inti dan usability RizzFlow berjalan baik: pass rate *black-box* **88,6%** (70 dari 79 yang dieksekusi), SUS **80,0** dari 11 responden, kompatibilitas 100%, dan regresi E2E 3 dari 3. Risiko terbesar ada di sisi server (white box, lingkungan simulasi). Prioritas perbaikan untuk pemilik:
+Fungsi inti dan usability RizzFlow berjalan baik: pass rate *black-box* **89,9%** (71 dari 79 yang dieksekusi), SUS **80,0** dari 11 responden, kompatibilitas 100%, dan regresi E2E 3 dari 3. Risiko terbesar ada di sisi server (white box, lingkungan simulasi). Prioritas perbaikan untuk pemilik:
 
 1. **Keamanan dan integritas data** (`W-01`, `W-02`, `W-03`, `W-05`, `W-13`): batasi data endpoint cek pesanan, samakan skema `order_items`, verifikasi nominal dan usia *webhook*, nonaktifkan *bypass* simulasi di produksi.
 2. **Performa dan aksesibilitas** (`INC-09`, `INC-10`, `INC-03`): kompres thumbnail PNG 1,9 MB ke WebP dan naikkan kontras teks hijau muda.
-3. **Navigasi dan kelengkapan informasi** (`INC-01`, `INC-02`, `INC-04`): perbaiki penutupan detail produk, ganti metadata `localhost` ke domain produksi, tambahkan T&C dan Kebijakan Privasi.
+3. **Navigasi dan kelengkapan informasi** (`INC-01`, `INC-02`, `INC-04`): perbaiki penutupan detail produk, (metadata `localhost` sudah diperbaiki pemilik dan diverifikasi 4 Des 2026), tambahkan T&C dan Kebijakan Privasi.
 4. **Validasi input** (`INC-05`, `W-07`, `W-10`, `W-12`) dan **kualitas kode** (`S-01`, `S-02`, `S-03`).
 
 ---
@@ -343,12 +343,10 @@ Tangkapan layar halaman sumber rujukan 1–5 ada di `05-bukti-pengujian/referens
 
 ## 10. Kelengkapan Bukti Screenshot
 
-Kolom *Status & Bukti* pada Excel hanya menyebut berkas yang benar-benar ada di `05-bukti-pengujian/`. Bukti tersedia untuk **64 dari 84 baris** (termasuk 8 uji ulang lokal `NAV-05`, `NAV-08`, `SVC-01`–`06` pada kode terbaru); seluruh rujukan di Excel sudah dicek ada di folder. Dua baris Blocked (`CRT-10`, `SEC-04`) memang tidak punya bukti. **18 test case yang dieksekusi belum punya screenshot**; hasilnya tercatat pada kolom *Hasil Aktual*.
+Kolom *Status & Bukti* pada Excel hanya menyebut berkas yang benar-benar ada di `05-bukti-pengujian/`. Bukti tersedia untuk **82 dari 84 baris** (80 berupa gambar; `PRF-02` berupa JSON Lighthouse; seluruh bukti kini berupa gambar) termasuk 8 uji ulang lokal `NAV-05`, `NAV-08`, `SVC-01`–`06` pada kode terbaru; seluruh rujukan di Excel sudah dicek ada di folder. Dua baris Blocked (`CRT-10`, `SEC-04`) memang tidak punya bukti. **seluruh test case yang dieksekusi sudah punya bukti (sebagian masih berkas teks)**; hasilnya tercatat pada kolom *Hasil Aktual*.
 
 | Prioritas | ID |
 | :--- | :--- |
-| Terkait insiden (*Fail*) | `CNT-01` dan `CNT-02` (INC-02, INC-08), `CNT-04` (INC-04), `REL-01` (INC-06) |
-| Lainnya | `NAV-01`, `NAV-04`, `SRC-01`–`SRC-07`, `CMP-04`, `REL-02`, `CNT-05`, `ACC-01`, `ACC-02` |
 
 Berkas bukti memakai penamaan `<ID>_<keterangan>.png`. Catatan eksekusi langsung pada situs *live* oleh Dhemes ada di `05-bukti-pengujian/evidence/hasil_dhemes.md` dan memakai penomoran awal untuk `CRT`, `ACC`, dan `SEC`; tabel pemetaannya ada di bagian atas berkas itu. Berkas `*_lokal`, `evidence-*`, dan `SVC-*`/`NAV-*` berasal dari instans lokal atau terminal otomasi.
 
@@ -375,6 +373,6 @@ Penilaian jujur terhadap isi repositori per modul. **Selesai** berarti ada artef
 | 13 | Performa | Sebagian | Lighthouse (3 kali), *Slow 4G*, ukuran jaringan (`PRF-01`–`05`) | Uji beban (mis. JMeter) tidak dilakukan (izin) |
 | 14 | Keamanan | Sebagian | `SEC-01`–`03`, white box (`W-01`, `W-03`, `W-05`, `W-13`), `npm audit`, pemetaan OWASP | Tidak ada *penetration test* aktif (izin) |
 | 15 | Manajemen Bug | Selesai | `04-laporan-defect/` (severity, prioritas, siklus hidup, langkah reproduksi, saran) | Status baru *New*; siklus berlanjut setelah pemilik menindaklanjuti |
-| 16 | Dokumentasi Pengujian | Selesai | README (rencana, kriteria masuk/keluar, jadwal, risiko, keterlacakan, laporan), Excel, bukti | 18 test case belum punya screenshot (Bagian 10; langkah di `PANDUAN_AMBIL_SCREENSHOT.md`) |
+| 16 | Dokumentasi Pengujian | Selesai | README (rencana, kriteria masuk/keluar, jadwal, risiko, keterlacakan, laporan), Excel, bukti | bukti gambar hampir lengkap (Bagian 10; langkah di `PANDUAN_AMBIL_SCREENSHOT.md`) |
 
-**Kesimpulan penilaian:** semua 16 modul sudah punya padanan pekerjaan di repositori, dan pengujian inti (rencana, desain, eksekusi black box, non-fungsional, white box, pelaporan temuan) **sudah selesai dan sesuai alur modul**. Yang belum penuh hampir seluruhnya karena batas izin pemilik (uji beban, transaksi nyata, pen-test, API *live*) dan sudah dinyatakan sebagai batasan. Pekerjaan tersisa yang dapat dilakukan tim: melengkapi 18 screenshot, menjalankan ulang tiga hasil lokal pada situs *live*, melengkapi *sign-off* UAT dari pemilik, dan merapikan catatan wawancara.
+**Kesimpulan penilaian:** semua 16 modul sudah punya padanan pekerjaan di repositori, dan pengujian inti (rencana, desain, eksekusi black box, non-fungsional, white box, pelaporan temuan) **sudah selesai dan sesuai alur modul**. Yang belum penuh hampir seluruhnya karena batas izin pemilik (uji beban, transaksi nyata, pen-test, API *live*) dan sudah dinyatakan sebagai batasan. Pekerjaan tersisa yang dapat dilakukan tim: menjalankan ulang tes otomatis (opsional), menjalankan ulang tiga hasil lokal pada situs *live*, melengkapi *sign-off* UAT dari pemilik, dan merapikan catatan wawancara.

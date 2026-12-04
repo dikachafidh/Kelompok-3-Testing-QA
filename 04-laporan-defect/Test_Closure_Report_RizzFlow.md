@@ -11,11 +11,11 @@
 
 | Kelompok | Total | Pass | Fail | Blocked | Not Run |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Black-box dan non-fungsional | 81 | 70 | 9 | 2 | 0 |
+| Black-box dan non-fungsional | 81 | 71 | 8 | 2 | 0 |
 | White box (Vitest, kode terbaru, diperbarui pemilik 22 Nov 2026) | 124 | 116 | 8 | 0 | 0 |
 | Otomasi E2E (Playwright) | 3 | 3 | 0 | 0 | 0 |
 
-* **Pass rate black-box:** 88,6% dari 79 test case yang dieksekusi (70/79), atau 86,4% terhadap seluruh 81.
+* **Pass rate black-box:** 89,9% dari 79 test case yang dieksekusi (71/79), atau 87,7% terhadap seluruh 81. `CNT-01` berubah dari Fail ke Pass pada uji ulang 4 Des 2026 setelah pemilik memperbaiki metadata (`INC-02`).
 * **Usability:** 11 responden, keberhasilan tugas 100%, skor SUS rata-rata 80,0.
 * **Cakupan kode white box:** statement 46,91%, branch 75,12%, function 54,9% pada 9 berkas yang diinstrumentasi.
 * **Blocked (2):** `CRT-10` (pembayaran sungguhan dilarang izin) dan `SEC-04` (memerlukan data pesanan pelanggan aktif). `PRM-01` sampai `PRM-03` dieksekusi 3 Des 2026 setelah pemilik memberi kode `PROMO11` (29 Nov 2026).
@@ -27,29 +27,29 @@
 | :--- | :---: | :--- |
 | Kritis | 2 | `W-01`, `W-05` (bersyarat, bila env simulasi salah) |
 | Tinggi | 2 | `W-02`, `W-03` |
-| Sedang | 9 | `INC-01` s.d. `INC-04`, `INC-09`, `INC-10`, `W-07`, `W-13`, `S-03` |
+| Sedang | 9 (8 terbuka) | `INC-01` s.d. `INC-04`, `INC-09`, `INC-10`, `W-07`, `W-13`, `S-03` (`INC-02` Verified) |
 | Rendah–Sedang | 1 | `S-01` |
 | Rendah | 7 | `INC-05` s.d. `INC-08`, `W-10`, `W-12`, `S-02` |
-| **Total** | **21** | Seluruh temuan berstatus **New** |
+| **Total** | **21** | 20 berstatus **New**; `INC-02` **Verified** (4 Des 2026) |
 
 | Prioritas (usulan tim) | Jumlah | ID |
 | :--- | :---: | :--- |
 | Segera | 2 | `W-01`, `W-02` |
-| Tinggi | 4 | `W-03`, `W-05`, `INC-02`, `INC-04` |
+| Tinggi | 3 terbuka | `W-03`, `W-05`, `INC-04` (`INC-02` sudah Verified) |
 | Sedang | 8 | `W-13`, `W-07`, `INC-01`, `INC-03`, `INC-09`, `INC-10`, `S-03`, `S-01` |
 | Rendah | 7 | `INC-05` s.d. `INC-08`, `W-10`, `W-12`, `S-02` |
 
-Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) tidak lagi terbukti pada kode terbaru dan tidak dihitung. Belum ada *retest* atau status *Closed* untuk temuan lain karena perbaikan berada di tangan pemilik.
+Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) tidak lagi terbukti pada kode terbaru dan tidak dihitung. `INC-02` sudah di-*retest* dan berstatus *Verified*; belum ada status *Closed* karena penutupan menunggu persetujuan pemilik. Temuan lain belum di-*retest* karena perbaikan berada di tangan pemilik.
 
 ## 3. Penilaian terhadap Kriteria Keluar
 
 | Kriteria | Hasil |
 | :--- | :--- |
 | Test case dieksekusi atau Blocked beralasan | Terpenuhi: 79 dieksekusi, 2 Blocked beralasan, 0 Not Run (white box 124 dieksekusi) |
-| Setiap Fail punya insiden, saran, dan bukti | Sebagian: insiden dan saran lengkap; screenshot `CNT-01`, `CNT-02`, `CNT-04`, `REL-01` belum ada |
+| Setiap Fail punya insiden, saran, dan bukti | Sebagian: insiden dan saran lengkap; screenshot `CNT-02` sudah ada (View Source 4 Des 2026); `CNT-01`, `CNT-04`, `REL-01`, `SRC-04` sudah punya screenshot |
 | Temuan terdokumentasi (severity, prioritas, langkah reproduksi) | Terpenuhi (`Laporan_Defect_RizzFlow.md`, `defect-log.csv`) |
 | Praktisi QA memvalidasi | Sebagian: wawancara 27 Nov 2026 tercatat; seluruh isi wawancara diketik langsung oleh praktisi QA (Maulida Rizki, dipanggil Riris); persetujuan pemilik diterima 29 Nov 2026 |
-| Temuan kritis diperbaiki dan di-retest | Belum (di luar kendali tim penguji) |
+| Temuan kritis diperbaiki dan di-retest | Belum untuk temuan kritis (di luar kendali tim penguji); `INC-02` (Sedang) sudah Verified |
 
 ## 4. Keputusan Kesiapan (Rekomendasi Tim QA)
 
