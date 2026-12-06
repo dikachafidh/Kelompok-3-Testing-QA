@@ -2,7 +2,7 @@
 
 Laporan pengujian ini ada di berkas ini (README) dan **tidak memakai dokumen Word terpisah**. README memuat perencanaan, desain test case berbasis *keyword* (ISO/IEC/IEEE 29119-5:2024), hasil eksekusi *black-box*, *non-functional*, dan *white-box*, katalog temuan, serta validasi praktisi QA untuk aplikasi web **RizzFlow** (`https://rizzflow-theta.vercel.app/`). Alurnya mengikuti empat tahap dari modul perkuliahan (perencanaan, desain, eksekusi, pelaporan).
 
-> Versi 1.8 — 4 Desember 2026 (uji ulang `CNT-01` Pass; `INC-02` Verified). Versi 1.6 — 28 November 2026. Hasil white box dijalankan ulang pada kode terbaru unggahan pemilik (26 November 2026).
+> Versi 1.8 — 4 Desember 2026 (uji ulang `CNT-01` Pass; `INC-02` Verified). Versi 1.6 — 28 November 2026. Hasil white box dijalankan ulang pada kode terbaru unggahan pemilik (22 November 2026).
 
 ---
 
@@ -214,7 +214,7 @@ Excel juga memuat kolom *Prasyarat* dan *Lingkungan Eksekusi* untuk tiap baris, 
 
 ### 6.3 White box, analisis statis, dan otomasi (`03-whitebox-automation/`)
 
-**White box (Vitest).** Dijalankan 27 November 2026 pada kode terbaru (unggahan pemilik 26 November). Suite lengkap di `whitebox-suite/`.
+**White box (Vitest).** Dijalankan 27 November 2026 pada kode terbaru (unggahan pemilik 22 November). Suite lengkap di `whitebox-suite/`.
 
 | Berkas test | Fokus | Test |
 | :--- | :--- | :---: |
@@ -305,7 +305,7 @@ Lima temuan dari kode lama tidak lagi terbukti pada kode terbaru: `W-04` (update
 3. Sebagian *test case* dijalankan otomatis (Playwright dan Chromium *headless*) untuk keterulangan.
 4. Dua *test case* Blocked karena batas izin (Bagian 4.1: `CRT-10`, `SEC-04`); `PRM-01`–`03` dibuka setelah izin dan kode promo dari pemilik.
 5. Enam *test case* ditambahkan atas masukan QA (`PRM`, `QTY`, `FLT`).
-6. Kode sumber berubah pada 26 November 2026; white box, analisis statis, `SVC`, `NAV-05`, dan `NAV-08` dijalankan ulang. Kesamaan kode unggahan dengan versi yang berjalan di situs *live* tidak dapat dibuktikan langsung dari lingkungan penguji.
+6. Kode sumber berubah pada 22 November 2026; white box, analisis statis, `SVC`, `NAV-05`, dan `NAV-08` dijalankan ulang. Kesamaan kode unggahan dengan versi yang berjalan di situs *live* tidak dapat dibuktikan langsung dari lingkungan penguji.
 7. Pengujian tidak mencakup uji beban, uji penetrasi aktif, transaksi nyata, dan modul admin.
 8. Katalog situs *live* bertambah dari 3 menjadi 4 produk (muncul *Undangan Pernikahan Digital Eksklusif*, Rp155.000) sejak pengujian 23 November 2026. Hasil `CAT`, `PRD`, `SRC`, dan jumlah produk pada kolom *Hasil Aktual* yang tertulis "3 produk" mengacu ke keadaan 23 November; bukti 3 Desember 2026 memakai katalog 4 produk. Tombol tambah keranjang pada situs *live* kini bernama aksesibel *Tambah ke Keranjang* (bukan `+`); locator Playwright sudah disesuaikan tetapi belum dijalankan ulang.
 9. Data kuesioner SUS: responden `R02`, `R03`, dan `R11` menjawab semua butir bernilai 5 (skor 50). Rata-rata 80,0 dihitung dengan ketiganya; tanpa ketiganya rata-rata 91,3. Pola jawaban seragam ini dicatat sebagai batasan kualitas data.
