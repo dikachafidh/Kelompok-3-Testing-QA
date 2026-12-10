@@ -1,0 +1,193 @@
+{
+  "target": "https://rizzflow-theta.vercel.app/",
+  "startedAt": "2026-12-10T15:58:21.202Z",
+  "finishedAt": "2026-12-10T15:59:54.970Z",
+  "totalRequests": 30,
+  "success": 30,
+  "failed": 0,
+  "latencyMsMin": 569,
+  "latencyMsAvg": 954,
+  "latencyMsMax": 3261,
+  "results": [
+    {
+      "seq": 1,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 3261
+    },
+    {
+      "seq": 2,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1258
+    },
+    {
+      "seq": 3,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1130
+    },
+    {
+      "seq": 4,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1121
+    },
+    {
+      "seq": 5,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1100
+    },
+    {
+      "seq": 6,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1093
+    },
+    {
+      "seq": 7,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1052
+    },
+    {
+      "seq": 8,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1076
+    },
+    {
+      "seq": 9,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1084
+    },
+    {
+      "seq": 10,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1068
+    },
+    {
+      "seq": 11,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 620
+    },
+    {
+      "seq": 12,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 582
+    },
+    {
+      "seq": 13,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 575
+    },
+    {
+      "seq": 14,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1052
+    },
+    {
+      "seq": 15,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1084
+    },
+    {
+      "seq": 16,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 615
+    },
+    {
+      "seq": 17,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 620
+    },
+    {
+      "seq": 18,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 569
+    },
+    {
+      "seq": 19,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 586
+    },
+    {
+      "seq": 20,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1162
+    },
+    {
+      "seq": 21,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1114
+    },
+    {
+      "seq": 22,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1046
+    },
+    {
+      "seq": 23,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1128
+    },
+    {
+      "seq": 24,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 597
+    },
+    {
+      "seq": 25,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 617
+    },
+    {
+      "seq": 26,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 1063
+    },
+    {
+      "seq": 27,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 584
+    },
+    {
+      "seq": 28,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 589
+    },
+    {
+      "seq": 29,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 584
+    },
+    {
+      "seq": 30,
+      "status": 200,
+      "ok": true,
+      "latencyMs": 598
+    }
+  ]
+}
