@@ -13,14 +13,14 @@
 
 ---
 
-## 📊 Ringkasan Temuan Keseluruhan (21 Temuan Tercatat: 20 Terbuka, 1 Verified)
+## 📊 Ringkasan Temuan Keseluruhan (22 Temuan Tercatat: 21 Terbuka, 1 Verified)
 
 | Kategori Pengujian | Rentang ID | Jumlah Terbuka | Sebaran Severity | Status |
 | :--- | :--- | :---: | :--- | :---: |
-| **Insiden Black-Box & Non-Fungsional** | `INC-01` – `INC-10` | 10 (9 terbuka, `INC-02` Verified) | Sedang (6), Rendah (4) | 9 Open, 1 Verified |
+| **Insiden Black-Box & Non-Fungsional** | `INC-01` – `INC-11` | 11 (10 terbuka, `INC-02` Verified) | Kritis (1), Sedang (6), Rendah (4) | 10 Open, 1 Verified |
 | **Temuan White-Box (Unit & API Test)** | `W-01`, `W-02`, `W-03`, `W-05`, `W-07`, `W-10`, `W-12`, `W-13` | 8 | Kritis (1), Kritis bila env salah (1), Tinggi (2), Sedang (2), Rendah (2) | Open |
 | **Temuan Analisis Statis Kode** | `S-01` – `S-03` | 3 | Sedang (1), Rendah–Sedang (1), Rendah (1) | Open |
-| **Total Temuan Tercatat** | | **21** (20 terbuka + 1 Verified) | **Kritis (1+1 bersyarat), Tinggi (2), Sedang (9; 8 terbuka), Rendah–Sedang (1), Rendah (7)** | **20 Open, 1 Verified** |
+| **Total Temuan Tercatat** | | **22** (21 terbuka + 1 Verified) | **Kritis (2+1 bersyarat), Tinggi (2), Sedang (9; 8 terbuka), Rendah–Sedang (1), Rendah (7)** | **21 Open, 1 Verified** |
 
 Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) tidak lagi terbukti pada kode terbaru (diperbarui pemilik pada 22 November 2026); lihat Bagian 2.
 
@@ -198,6 +198,24 @@ Lima temuan white box dari kode lama (`W-04`, `W-06`, `W-08`, `W-09`, `W-11`) ti
 
 ---
 
+### `INC-11` — Endpoint Cek Pesanan Publik Mengembalikan Nama dan Email Pembeli (Konfirmasi Black-Box atas `W-01`)
+* **Test Case Terkait:** `SEC-04`
+* **Modul:** Keamanan Dasar (Non-Intrusif)
+* **Severity:** Kritis
+* **Prioritas:** Tinggi
+* **Status (siklus hidup bug):** New (dikonfirmasi langsung di situs *live* 10 Des 2026; sebelumnya hanya temuan analisis kode `W-01`)
+* **Deskripsi Masalah:** Fitur publik "Cek Pesanan" (tanpa autentikasi) hanya memerlukan kode pesanan (`KST-####`, 9.000 kemungkinan) untuk membuka data. Pengujian dengan kode pesanan uji asli `KST-2437` (izin tertulis Faris Maulana, balasan email 9 Des 2026) membuktikan bahwa respons `GET /api/messages?order_code=KST-2437` mengembalikan seluruh objek pesanan tanpa penyaringan field, termasuk `customer_name` ("Azaria") dan `customer_email` ("azariabunga502@gmail.com"), bukan hanya status dan isi pesanan. Ini melampaui hasil yang diharapkan skenario `SEC-04` ("hanya data pesanan itu yang tampil; tidak ada data pribadi berlebihan") dan membuktikan secara *live* risiko yang sebelumnya hanya ditemukan lewat inspeksi kode (`W-01`).
+* **Langkah Reproduksi:**
+  1. Buka situs *live* `https://rizzflow-theta.vercel.app/` pada tab **Layanan** → **Cek Pesanan**.
+  2. Masukkan kode pesanan uji `KST-2437` (kode uji resmi yang diberikan pemilik).
+  3. Buka DevTools tab **Network**, cari permintaan ke `api/messages?order_code=KST-2437`, lihat tab **Response**.
+* **Hasil yang Diharapkan:** Hanya data pesanan (status, produk, QRIS) yang tampil; tidak ada data pribadi pembeli yang berlebihan.
+* **Hasil Aktual:** Respons JSON memuat `customer_name`, `customer_email`, `invoice_number` lengkap, dan `qris_string` penuh — seluruh objek pesanan tanpa penyaringan field, dapat diakses siapa pun yang mengetahui/menebak kode pesanan.
+* **Saran Perbaikan:** Samakan dengan saran `W-01` — batasi field yang dikembalikan endpoint publik (jangan sertakan `customer_name`/`customer_email`), dan pertimbangkan token akses acak yang panjang selain kode `KST-####` yang mudah ditebak.
+* **Bukti:** `05-bukti-pengujian/evidence/SEC-04_hasil.jpg`, `05-bukti-pengujian/evidence/SEC-04_network.jpg`
+
+---
+
 ## 2. Daftar Temuan White-Box Sisi Server (`W-01` s.d. `W-13`)
 
 Temuan berikut ditemukan melalui pengujian *unit* dan integrasi API menggunakan **Vitest** pada lingkungan simulasi lokal, dijalankan ulang pada kode terbaru (diperbarui pemilik pada 22 November 2026) pada 27 November 2026: **124 test, 116 lulus, 8 gagal**; *statement coverage* 46,91%, *branch* 75,12%, *function* 54,9% pada 9 berkas yang diinstrumentasi. Suite ada di `03-whitebox-automation/whitebox-suite/`.
@@ -243,11 +261,11 @@ Dijalankan ulang pada salinan kode terbaru (Next.js `16.4.4`, TypeScript `5`, ES
 
 **Skala severity** mengikuti pembagian modul manajemen bug: Kritis (Critical: sistem atau data terancam), Tinggi (Major: fitur utama salah), Sedang (Moderate: fitur tertentu terganggu), Rendah (Minor dan Trivial: kecil atau kosmetik). **Prioritas** adalah urutan perbaikan yang kami usulkan dengan mempertimbangkan dampak ke pembeli dan mudahnya perbaikan; keputusan akhir ada pada pemilik.
 
-**Siklus hidup yang dipakai:** New (dilaporkan) -> Assigned -> Fixed -> Test (diuji ulang oleh tim) -> Verified -> Closed; cabang Reopen, Rejected, Deferred, dan Not Reproducible. Dua puluh temuan berstatus **New**; `INC-02` sudah diperbaiki pemilik dan **Verified** setelah diuji ulang tim pada 4 Des 2026. Temuan lain di-*retest* setelah pemilik memperbaikinya.
+**Siklus hidup yang dipakai:** New (dilaporkan) -> Assigned -> Fixed -> Test (diuji ulang oleh tim) -> Verified -> Closed; cabang Reopen, Rejected, Deferred, dan Not Reproducible. Dua puluh satu temuan berstatus **New**; `INC-02` sudah diperbaiki pemilik dan **Verified** setelah diuji ulang tim pada 4 Des 2026. Temuan lain di-*retest* setelah pemilik memperbaikinya.
 
 | ID | Severity | Prioritas | Status | Dugaan penyebab utama |
 | :--- | :---: | :---: | :---: | :--- |
-| `W-01` | Kritis | Segera | New | Endpoint publik tanpa autentikasi, pengenal mudah ditebak |
+| `W-01`, `INC-11` | Kritis | Segera | New | Endpoint publik tanpa autentikasi, pengenal mudah ditebak; dikonfirmasi *live* lewat `SEC-04` (kode uji `KST-2437`) mengembalikan nama dan email pembeli |
 | `W-02` | Tinggi | Segera | New | Nama kolom kode tidak sama dengan skema, galat insert diabaikan |
 | `W-03` | Tinggi | Tinggi | New | Webhook tidak membandingkan nominal pembayaran |
 | `W-05` | Kritis (bersyarat) | Tinggi | New | Mode simulasi dapat aktif di produksi bila env salah |

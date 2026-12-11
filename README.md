@@ -1,8 +1,12 @@
 # Laporan Pengujian Perangkat Lunak (QA) — Website RizzFlow
 
-Laporan pengujian ini ada di berkas ini (README) dan **tidak memakai dokumen Word terpisah**. README memuat perencanaan, desain test case berbasis *keyword* (ISO/IEC/IEEE 29119-5:2024), hasil eksekusi *black-box*, *non-functional*, dan *white-box*, katalog temuan, serta validasi praktisi QA untuk aplikasi web **RizzFlow** (`https://rizzflow-theta.vercel.app/`). Alurnya mengikuti empat tahap dari modul perkuliahan (perencanaan, desain, eksekusi, pelaporan).
+Laporan pengujian untuk aplikasi web **RizzFlow** (`https://rizzflow-theta.vercel.app/`). Semua ada di README ini — **tidak memakai dokumen Word terpisah**.
 
-> Versi 1.8 — 4 Desember 2026 (uji ulang `CNT-01` Pass; `INC-02` Verified). Versi 1.6 — 28 November 2026. Hasil white box dijalankan ulang pada kode terbaru unggahan pemilik (22 November 2026).
+* Standar: ISO/IEC/IEEE 29119-5:2024 (*keyword-driven testing*).
+* Cakupan: perencanaan → desain *test case* → eksekusi (*black-box*, *non-functional*, *white-box*) → katalog temuan → validasi praktisi QA.
+* Alur mengikuti 4 tahap modul perkuliahan (lihat Bagian 3).
+
+> Versi 1.9 — 10 Desember 2026 (`SEC-04` dieksekusi dengan kode uji `KST-2437`, hasil Fail/`INC-11`; `PRF-06` load test ringan, hasil Pass; keduanya atas izin tertulis tambahan pemilik). Versi 1.8 — 4 Desember 2026 (uji ulang `CNT-01` Pass; `INC-02` Verified). Versi 1.6 — 28 November 2026. Hasil white box dijalankan ulang pada kode terbaru unggahan pemilik (22 November 2026).
 
 ---
 
@@ -29,9 +33,9 @@ Laporan pengujian ini ada di berkas ini (README) dan **tidak memakai dokumen Wor
 ```text
 Kelompok-3-Testing-QA/
 ├── 01-rencana-pengujian/        # Bukti izin tertulis pemilik objek uji
-├── 02-test-cases/               # Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx (84 baris + definisi keyword)
+├── 02-test-cases/               # Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx (85 baris + definisi keyword)
 ├── 03-whitebox-automation/      # Playwright (tests/), unit test mandiri, dan keywords/, dan whitebox-suite/ (124 test utama + 12 test condition coverage)
-├── 04-laporan-defect/           # Laporan_Defect_RizzFlow.md (21 temuan, 20 terbuka), defect-log.csv, Test_Closure_Report, catatan wawancara QA
+├── 04-laporan-defect/           # Laporan_Defect_RizzFlow.md (22 temuan, 21 terbuka), defect-log.csv, Test_Closure_Report, catatan wawancara QA
 ├── 05-bukti-pengujian/          # Screenshot, laporan Lighthouse, bukti usability dan otomasi
 └── README.md                    # Laporan pengujian (dokumen utama)
 ```
@@ -53,9 +57,9 @@ Pengujian berjalan dalam empat tahap. Tahap eksekusi dibagi tiga karena materiny
 | Tahap | Modul (Pertemuan) | Yang dikerjakan pada RizzFlow | Artefak |
 | :--- | :--- | :--- | :--- |
 | **1. Perencanaan** | 1 Pengantar Testing & QA; 2 Tahapan Testing & QA | Tujuan, lingkup (diuji dan tidak diuji), izin pemilik, lingkungan, pembagian tugas, kriteria status dan severity (Bagian 4) | `01-rencana-pengujian/`, Bagian 1 dan 4 |
-| **2. Desain** | 3 Strategi (White Box); 4 Black/Gray Box; 7 Fungsional & Non-Fungsional | 84 *test case* berkeyword (EP, BVA, *Decision Table*, *Error Guessing*, *Exploratory*); basis path pada logika promo; pemisahan fungsional dan non-fungsional (Bagian 5) | `02-test-cases/` |
+| **2. Desain** | 3 Strategi (White Box); 4 Black/Gray Box; 7 Fungsional & Non-Fungsional | 85 *test case* berkeyword (EP, BVA, *Decision Table*, *Error Guessing*, *Exploratory*); basis path pada logika promo; pemisahan fungsional dan non-fungsional (Bagian 5) | `02-test-cases/` |
 | **3a. Eksekusi: unit dan integrasi** | 5 Unit Testing; 6 Integration Testing | Vitest 124 test: unit `calculatePromoDiscount` dan HMAC; integrasi checkout, promo, webhook, supabase dengan Supabase palsu dan *mock* DOKU (stub/driver) | `03-whitebox-automation/whitebox-suite/` |
-| **3b. Eksekusi: sistem, UAT, performa, keamanan** | 8 System Testing; 9 UAT; 13 Performance; 14 Security | 81 *test case* pada situs *live* dan instans lokal: fungsional, usability 11 responden (SUS), Lighthouse dan Slow 4G, HTTPS dan XSS, kompatibilitas, aksesibilitas | `05-bukti-pengujian/` |
+| **3b. Eksekusi: sistem, UAT, performa, keamanan** | 8 System Testing; 9 UAT; 13 Performance; 14 Security | 82 *test case* pada situs *live* dan instans lokal: fungsional, usability 11 responden (SUS), Lighthouse dan Slow 4G, HTTPS dan XSS, kompatibilitas, aksesibilitas | `05-bukti-pengujian/` |
 | **3c. Eksekusi: otomasi, regresi, API** | 10 Automation; 11 Regression; 12 API Testing | Playwright `AUTO-01` s.d. `AUTO-03` dijalankan 25 dan 27 November (regresi); uji API lewat *route handler* (checkout, promo, orders, webhook, messages); `SVC` dan `NAV` diuji ulang pada kode terbaru | `03-whitebox-automation/tests/` |
 | **4. Pelaporan** | 15 Manajemen Bug; 16 Dokumentasi Pengujian | Katalog temuan (INC, W, S) dengan severity dan status; README ini sebagai *test report*; validasi praktisi QA | `04-laporan-defect/`, Bagian 6 sampai 8 |
 
@@ -80,10 +84,10 @@ Pengujian berjalan dalam empat tahap. Tahap eksekusi dibagi tiga karena materiny
 
 **Tidak diuji / berstatus Blocked** karena batas izin pemilik (kode promo `PRM-01` s.d. `PRM-03` sudah dieksekusi 3 Desember 2026 setelah pemilik memberi kode `PROMO11` pada 29 November 2026):
 
-* Pembayaran QRIS sungguhan dan pengiriman email file (`CRT-10`); cek kode pesanan kustom aktif (`SEC-04`).
+* Pembayaran QRIS sungguhan dan pengiriman email file (`CRT-10`, masih Blocked). Cek kode pesanan kustom aktif (`SEC-04`) sempat Blocked, tetapi dieksekusi 10 Desember 2026 setelah pemilik memberi kode pesanan uji `KST-2437` (lihat Bagian 6.1 dan 6.2) — hasil **Fail**, mengonfirmasi temuan `W-01`/`INC-11`.
 * Kode promo di situs *live* (`PRM-01` s.d. `PRM-03`): awalnya Blocked; setelah pemilik memberi kode uji `PROMO11` (29 November 2026), dijalankan 3 Desember 2026 lewat API validasi promo tanpa transaksi (bukti `automation-whitebox/API-live_curl-promo-orders.png`).
 * Fitur baru pada kode terbaru yang butuh transaksi atau akses pemilik: pesanan gratis Rp0 (di situs *live*), tombol *Verifikasi Pembayaran* dan *polling* status, dan dashboard admin (`orders/manage`). Fitur ini hanya tercakup sebagian oleh white box.
-* Uji beban, *stress*, dan *penetration test*; sisi admin; sistem pihak ketiga (DOKU, Supabase, Vercel).
+* Uji beban penuh/*stress test*, dan *penetration test*; sisi admin; sistem pihak ketiga (DOKU, Supabase, Vercel). Pengecualian: load test ringan (`PRF-06`, maksimal 30 permintaan/menit ke halaman publik) dieksekusi 10 Desember 2026 dengan izin tertulis tambahan pemilik — hasil Pass.
 
 ### 4.2 Etika dan izin
 Pengujian dilakukan seperti pengguna biasa setelah izin tertulis. Tidak ada pembayaran atau pesanan sungguhan, tidak menebak kode pesanan orang lain, dan tidak menyimpan data pribadi pihak lain. Kode sumber RizzFlow hanya dipakai lokal; yang dibagikan ke repositori hanya berkas test dan laporan.
@@ -123,7 +127,7 @@ Pengujian dilakukan seperti pengguna biasa setelah izin tertulis. Tidak ada pemb
 | Masuk | Izin tertulis pemilik diterima | Terpenuhi (22 Nov 2026) |
 | Masuk | Situs *live* dapat diakses dan kode sumber dapat dibangun secara lokal | Terpenuhi |
 | Masuk | Lingkungan, alat, dan data uji tercatat (Bagian 4.3) | Terpenuhi |
-| Keluar | Semua *test case* dieksekusi atau berstatus Blocked dengan alasan (tidak ada *Not Run*) | Terpenuhi (black-box 81: 79 dieksekusi dan 2 Blocked; 0 *Not Run*; white box 124 dieksekusi) |
+| Keluar | Semua *test case* dieksekusi atau berstatus Blocked dengan alasan (tidak ada *Not Run*) | Terpenuhi (black-box 82: 81 dieksekusi dan 1 Blocked; 0 *Not Run*; white box 124 dieksekusi) |
 | Keluar | Setiap *Fail* punya insiden, saran perbaikan, dan bukti | **Terpenuhi:** seluruh *Fail* punya screenshot (Bagian 10); semua bukti sudah berupa gambar |
 | Keluar | Tidak ada temuan Kritis yang disembunyikan | Terpenuhi: `W-01` (Kritis) dan `W-05` (Kritis bersyarat) dilaporkan |
 | Keluar | Laporan dan bukti tersimpan di repositori; praktisi QA memvalidasi | Terpenuhi (Bagian 8); wawancara diisi langsung oleh praktisi QA |
@@ -154,7 +158,7 @@ Sumber daya: 4 penguji (peran di Bagian 1), perangkat dan alat di Bagian 4.3.
 
 * **Notasi:** dua lapisan *keyword* sesuai 29119-5. Lapisan antarmuka (*simple*): `openPage`, `selectObject`, `enterValue`, `verifyObject`, `verifyUrl`, dan lain-lain. Lapisan domain (*composite*): `SearchProduct`, `AddToCart`, `OpenCart`, `RemoveFromCart`, `StartCheckout`, `CheckOrderCode`. Definisi lengkap ada di sheet *Definisi Keyword* pada Excel.
 * **Teknik:** *Equivalence Partitioning*, *Boundary Value Analysis*, *Decision Table*, *Error Guessing*, *Exploratory*, *Task-Based Testing* (usability), dan *Basis Path* dengan *Cyclomatic Complexity* untuk white box.
-* **Daftar lengkap:** `02-test-cases/Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx` berisi ID, skenario, langkah *keyword*, data uji, *expected*, prioritas, *actual*, status, dan bukti untuk 81 *test case* + 3 E2E. Ringkasan per kelompok ada di Bagian 6.2.
+* **Daftar lengkap:** `02-test-cases/Lampiran_2_Daftar_Test_Case_RizzFlow.xlsx` berisi ID, skenario, langkah *keyword*, data uji, *expected*, prioritas, *actual*, status, dan bukti untuk 82 *test case* + 3 E2E. Ringkasan per kelompok ada di Bagian 6.2.
 
 ### Keterlacakan fitur ke *test case* dan temuan
 
@@ -184,14 +188,16 @@ Excel juga memuat kolom *Prasyarat* dan *Lingkungan Eksekusi* untuk tiap baris, 
 | Tambahan masukan QA (`PRM`, `QTY`, `FLT`) | BVA, Decision Table (situs *live*) | 6 | 3 | 0 | 3 | 100% *(dari 3)* |
 | Usability (`USB`) | Task-based, SUS 11 responden | 7 | 7 | 0 | 0 | 100% (SUS **80,0**) |
 | Compatibility (`CMP`) | Lintas browser dan perangkat | 6 | 6 | 0 | 0 | 100% |
-| Performance (`PRF`) | Lighthouse 13.5, DevTools Slow 4G | 5 | 4 | 1 | 0 | 80,0% |
-| Reliability, Security, Content, Accessibility | Error guessing, inspeksi non-intrusif, axe-core | 16 | 10 | 5 | 1 | 66,7% *(dari 15)* |
-| **Subtotal black-box dan non-fungsional** | **ISO/IEC/IEEE 29119-5:2024** | **81** | **71** | **8** | **2** | **89,9%** *(dari 79)*; 87,7% dari 81 |
+| Performance (`PRF`) | Lighthouse 13.5, DevTools Slow 4G, load test ringan | 6 | 5 | 1 | 0 | 83,3% |
+| Reliability, Security, Content, Accessibility | Error guessing, inspeksi non-intrusif, axe-core | 16 | 10 | 6 | 0 | 62,5% |
+| **Subtotal black-box dan non-fungsional** | **ISO/IEC/IEEE 29119-5:2024** | **82** | **72** | **9** | **1** | **88,9%** *(dari 81)*; 87,8% dari 82 |
 | **White box (unit dan API)** | **Vitest**, kode terbaru | **124** | **116** | **8** | **0** | **93,5%** *(8 Fail = temuan kode)* |
 | Otomasi E2E UI (`AUTO-01`–`03`) | Playwright, situs *live* | 3 | 3 | 0 | 0 | 100% |
 
-> **Status Blocked (2):** `CRT-10`, `SEC-04` (alasan di Bagian 4.1). `PRM-01` s.d. `PRM-03` dieksekusi 3 Desember 2026 setelah pemilik memberi kode uji.
-> **Catatan lingkungan:** hasil `NAV`, `SRC`, `CRT`, `REL`, `ACC`, `CNT-04`, dan `CNT-05` berasal dari instans lokal dan belum dikonfirmasi pada situs *live*. `SVC-01` s.d. `SVC-06`, `NAV-05`, dan `NAV-08` dijalankan ulang pada kode terbaru karena antarmuka Layanan dan beranda berubah (27 November 2026).
+* **Blocked (1):** `CRT-10` (alasan di Bagian 4.1).
+* **Dibuka lewat izin tambahan (10 Des 2026):** `SEC-04` (kode uji `KST-2437`) → **Fail**, mengonfirmasi `W-01` sebagai `INC-11`. `PRF-06` (load test ringan) → **Pass**.
+* **Dibuka 3 Des 2026:** `PRM-01`–`03` setelah pemilik memberi kode promo.
+* **Catatan lingkungan:** `NAV`, `SRC`, `CRT`, `REL`, `ACC`, `CNT-04`, `CNT-05` dari instans lokal, belum dikonfirmasi di situs *live*. `SVC-01`–`06`, `NAV-05`, `NAV-08` diuji ulang pada kode terbaru (27 Nov 2026).
 
 ### 6.2 Rekap per modul (black-box dan non-fungsional)
 
@@ -205,9 +211,9 @@ Excel juga memuat kolom *Prasyarat* dan *Lingkungan Eksekusi* untuk tiap baris, 
 | Layanan Kustom | `SVC-01`–`SVC-06` | 6 | 6 | 0 | 0 | Empat layanan tampil; tombol *Diskusi via WhatsApp*; cek kode transaksi (`ABC-0000`, kosong, spasi tepi); validasi form Klaim Garansi. |
 | Usability | `USB-01`–`USB-07` | 7 | 7 | 0 | 0 | 11 dari 11 responden menyelesaikan tugas; rata-rata SUS 80,0 (ambang 68). |
 | Compatibility | `CMP-01`–`CMP-06` | 6 | 6 | 0 | 0 | Responsif tanpa *horizontal scroll* di Chrome 157, Edge 158, Firefox 160, dan zoom 200%. |
-| Performance | `PRF-01`–`PRF-05` | 5 | 4 | 1 | 0 | `PRF-01` Fail: median LCP Mobile 2,9 s (> 2,5 s) (`INC-09`, `INC-10`). |
+| Performance | `PRF-01`–`PRF-06` | 6 | 5 | 1 | 0 | `PRF-01` Fail: median LCP Mobile 2,9 s (> 2,5 s) (`INC-09`, `INC-10`). `PRF-06` Pass: load test ringan 30/30 permintaan berhasil (izin tambahan pemilik, 10 Des 2026). |
 | Reliabilitas | `REL-01`–`REL-02` | 2 | 1 | 1 | 0 | `REL-01` Fail: 404 bawaan tanpa tautan kembali (`INC-06`). |
-| Keamanan dasar | `SEC-01`–`SEC-04` | 4 | 3 | 0 | 1 | HTTPS aktif, bebas *mixed content*, sanitasi XSS aman; `SEC-04` Blocked. |
+| Keamanan dasar | `SEC-01`–`SEC-04` | 4 | 3 | 1 | 0 | HTTPS aktif, bebas *mixed content*, sanitasi XSS aman; `SEC-04` Fail (dieksekusi 10 Des 2026 dengan kode uji `KST-2437`): endpoint cek pesanan membocorkan nama & email pembeli, mengonfirmasi `W-01` (`INC-11`). |
 | Konten dan teknis | `CNT-01`–`CNT-05` | 5 | 3 | 2 | 0 | `CNT-01` Pass pada uji ulang 4 Des 2026 (metadata sudah diperbaiki pemilik); `CNT-02` Fail; `CNT-04` Fail (tidak ada T&C/Privasi). |
 | Aksesibilitas | `ACC-01`–`ACC-05` | 5 | 3 | 2 | 0 | `ACC-04` Fail (kontras < 4,5:1); `ACC-05` Fail (tombol `+` 36 px). |
 | Masukan QA | `PRM-01`–`FLT-02` | 6 | 6 | 0 | 0 | `QTY-01`, `FLT-01`, `FLT-02` lulus di situs *live*; `PRM-01`–`03` lulus lewat API validasi promo dengan kode `PROMO11` (tampilan checkout belum punya screenshot). |
@@ -258,7 +264,7 @@ Suite white box lengkap dijalankan di salinan proyek RizzFlow (langkah di `white
 
 ## 7. Tahap 4 — Pelaporan Temuan
 
-Detail tiap temuan (langkah reproduksi, penyebab dugaan, saran, bukti) ada di `04-laporan-defect/Laporan_Defect_RizzFlow.md`. Total **21 temuan tercatat, 20 terbuka dan 1 Verified (`INC-02`)**: Kritis 1 (+1 bersyarat), Tinggi 2, Sedang 9 (8 terbuka), Rendah–Sedang 1, Rendah 7.
+Detail tiap temuan (langkah reproduksi, penyebab dugaan, saran, bukti) ada di `04-laporan-defect/Laporan_Defect_RizzFlow.md`. Total **22 temuan tercatat, 21 terbuka dan 1 Verified (`INC-02`)**: Kritis 2 (+1 bersyarat), Tinggi 2, Sedang 9 (8 terbuka), Rendah–Sedang 1, Rendah 7. Temuan terbaru, `INC-11` (Kritis), mengonfirmasi `W-01` lewat pengujian *live* `SEC-04` (10 Des 2026).
 
 ### A. Insiden black-box dan non-fungsional (10)
 
@@ -303,12 +309,12 @@ Lima temuan dari kode lama tidak lagi terbukti pada kode terbaru: `W-04` (update
 1. Partisipan usability naik dari rencana 5–10 menjadi 11 responden (keberhasilan tugas 100%, SUS 80,0).
 2. `USB-02` disesuaikan dengan antarmuka *live* (pemesanan jasa kustom lewat *Diskusi via WhatsApp*).
 3. Sebagian *test case* dijalankan otomatis (Playwright dan Chromium *headless*) untuk keterulangan.
-4. Dua *test case* Blocked karena batas izin (Bagian 4.1: `CRT-10`, `SEC-04`); `PRM-01`–`03` dibuka setelah izin dan kode promo dari pemilik.
-5. Enam *test case* ditambahkan atas masukan QA (`PRM`, `QTY`, `FLT`).
-6. Kode sumber berubah pada 22 November 2026; white box, analisis statis, `SVC`, `NAV-05`, dan `NAV-08` dijalankan ulang. Kesamaan kode unggahan dengan versi yang berjalan di situs *live* tidak dapat dibuktikan langsung dari lingkungan penguji.
-7. Pengujian tidak mencakup uji beban, uji penetrasi aktif, transaksi nyata, dan modul admin.
-8. Katalog situs *live* bertambah dari 3 menjadi 4 produk (muncul *Undangan Pernikahan Digital Eksklusif*, Rp155.000) sejak pengujian 23 November 2026. Hasil `CAT`, `PRD`, `SRC`, dan jumlah produk pada kolom *Hasil Aktual* yang tertulis "3 produk" mengacu ke keadaan 23 November; bukti 3 Desember 2026 memakai katalog 4 produk. Tombol tambah keranjang pada situs *live* kini bernama aksesibel *Tambah ke Keranjang* (bukan `+`); locator Playwright sudah disesuaikan tetapi belum dijalankan ulang.
-9. Data kuesioner SUS: responden `R02`, `R03`, dan `R11` menjawab semua butir bernilai 5 (skor 50). Rata-rata 80,0 dihitung dengan ketiganya; tanpa ketiganya rata-rata 91,3. Pola jawaban seragam ini dicatat sebagai batasan kualitas data.
+4. Hanya `CRT-10` yang masih Blocked (batas izin, Bagian 4.1). `PRM-01`–`03` dibuka 3 Des setelah kode promo dari pemilik. `SEC-04` dibuka & dieksekusi 10 Des dengan kode uji `KST-2437` — hasil Fail (`INC-11`). `PRF-06` (load test ringan) dieksekusi hari yang sama, izin tambahan pemilik — hasil Pass.
+5. Tujuh *test case* ditambahkan atas masukan QA dan izin tambahan (`PRM`, `QTY`, `FLT`, `PRF-06`).
+6. Kode sumber berubah 22 Nov 2026; white box, analisis statis, `SVC`, `NAV-05`, `NAV-08` dijalankan ulang. Kesamaan dengan kode *live* tidak bisa dibuktikan langsung dari lingkungan penguji.
+7. Tidak mencakup uji beban penuh/*stress test*, penetrasi aktif, transaksi nyata, modul admin — kecuali `PRF-06` (load test ringan, izin tambahan).
+8. Katalog *live* bertambah 3→4 produk sejak 23 Nov 2026 (*Undangan Pernikahan Digital Eksklusif*, Rp155.000). Kolom *Hasil Aktual* yang tertulis "3 produk" mengacu ke 23 Nov; bukti 3 Des memakai katalog 4 produk. Tombol tambah keranjang kini *Tambah ke Keranjang* (bukan `+`); locator Playwright sudah disesuaikan, belum dijalankan ulang.
+9. SUS: responden `R02`, `R03`, `R11` menjawab semua butir nilai 5 (skor 50) — pola seragam, dicatat sebagai batasan data. Rata-rata dengan ketiganya 80,0; tanpa ketiganya 91,3.
 
 ---
 
@@ -322,12 +328,15 @@ Lima temuan dari kode lama tidak lagi terbukti pada kode terbaru: `W-04` (update
 
 ### Kesimpulan
 
-Fungsi inti dan usability RizzFlow berjalan baik: pass rate *black-box* **89,9%** (71 dari 79 yang dieksekusi), SUS **80,0** dari 11 responden, kompatibilitas 100%, dan regresi E2E 3 dari 3. Risiko terbesar ada di sisi server (white box, lingkungan simulasi). Prioritas perbaikan untuk pemilik:
+* Fungsi inti dan *usability* berjalan baik: pass rate *black-box* **88,9%** (72/81 dieksekusi), SUS **80,0** (11 responden), kompatibilitas 100%, regresi E2E 3/3.
+* Risiko terbesar di sisi server, dan kini **terkonfirmasi lewat pengujian *live*** (`SEC-04`/`INC-11`, 10 Des 2026): endpoint cek pesanan publik membocorkan nama dan email pembeli.
 
-1. **Keamanan dan integritas data** (`W-01`, `W-02`, `W-03`, `W-05`, `W-13`): batasi data endpoint cek pesanan, samakan skema `order_items`, verifikasi nominal dan usia *webhook*, nonaktifkan *bypass* simulasi di produksi.
-2. **Performa dan aksesibilitas** (`INC-09`, `INC-10`, `INC-03`): kompres thumbnail PNG 1,9 MB ke WebP dan naikkan kontras teks hijau muda.
-3. **Navigasi dan kelengkapan informasi** (`INC-01`, `INC-02`, `INC-04`): perbaiki penutupan detail produk, (metadata `localhost` sudah diperbaiki pemilik dan diverifikasi 4 Des 2026), tambahkan T&C dan Kebijakan Privasi.
-4. **Validasi input** (`INC-05`, `W-07`, `W-10`, `W-12`) dan **kualitas kode** (`S-01`, `S-02`, `S-03`).
+**Prioritas perbaikan untuk pemilik:**
+
+1. **Keamanan & integritas data** (`W-01`/`INC-11`, `W-02`, `W-03`, `W-05`, `W-13`) — batasi data endpoint cek pesanan, samakan skema `order_items`, verifikasi nominal & usia *webhook*, nonaktifkan *bypass* simulasi di produksi.
+2. **Performa & aksesibilitas** (`INC-09`, `INC-10`, `INC-03`) — kompres thumbnail PNG ke WebP, naikkan kontras teks hijau muda.
+3. **Navigasi & kelengkapan informasi** (`INC-01`, `INC-02`, `INC-04`) — perbaiki penutupan detail produk, tambahkan T&C/Kebijakan Privasi.
+4. **Validasi input** (`INC-05`, `W-07`, `W-10`, `W-12`) & **kualitas kode** (`S-01`–`S-03`).
 
 ---
 
@@ -345,7 +354,7 @@ Tangkapan layar halaman sumber rujukan 1–5 ada di `05-bukti-pengujian/referens
 
 ## 10. Kelengkapan Bukti Screenshot
 
-Kolom *Status & Bukti* pada Excel hanya menyebut berkas yang benar-benar ada di `05-bukti-pengujian/`. Bukti tersedia untuk **82 dari 84 baris** (80 berupa gambar; `PRF-02` berupa JSON Lighthouse; seluruh bukti kini berupa gambar) termasuk 8 uji ulang lokal `NAV-05`, `NAV-08`, `SVC-01`–`06` pada kode terbaru; seluruh rujukan di Excel sudah dicek ada di folder. Dua baris Blocked (`CRT-10`, `SEC-04`) memang tidak punya bukti. **seluruh test case yang dieksekusi sudah punya bukti (sebagian masih berkas teks)**; hasilnya tercatat pada kolom *Hasil Aktual*.
+Kolom *Status & Bukti* pada Excel hanya menyebut berkas yang benar-benar ada di `05-bukti-pengujian/`. Bukti tersedia untuk **84 dari 85 baris** (termasuk `SEC-04` — `evidence/SEC-04_hasil.jpg`, `evidence/SEC-04_network.jpg` — dan `PRF-06` — `evidence/PRF-06_terminal.png`, `evidence/PRF-06_hasil-load-test-ringan.json` — yang dieksekusi 10 Desember 2026) termasuk 8 uji ulang lokal `NAV-05`, `NAV-08`, `SVC-01`–`06` pada kode terbaru; seluruh rujukan di Excel sudah dicek ada di folder. Satu baris Blocked (`CRT-10`) memang tidak punya bukti. **seluruh test case yang dieksekusi sudah punya bukti (sebagian masih berkas teks)**; hasilnya tercatat pada kolom *Hasil Aktual*.
 
 | Prioritas | ID |
 | :--- | :--- |
@@ -367,14 +376,19 @@ Penilaian jujur terhadap isi repositori per modul. **Selesai** berarti ada artef
 | 5 | Unit Testing | Selesai | 124 test Vitest (116 Pass, 8 Fail) | Komponen React belum punya unit test |
 | 6 | Integration Testing | Selesai (lingkup izin) | Test integrasi route, Supabase palsu, *mock* DOKU (stub dan driver) | Belum ada integrasi ke database atau sandbox DOKU nyata (izin) |
 | 7 | Fungsional dan Non-Fungsional | Selesai | Bagian 5 dan 6.2 (ISO 25010) | - |
-| 8 | System Testing | Selesai (lingkup izin) | 81 test case sistem (fungsional, usability, kompatibilitas, keamanan dasar) | *Load*, *stress*, dan *recovery testing* tidak dilakukan (di luar izin) |
+| 8 | System Testing | Selesai (lingkup izin) | 82 test case sistem (fungsional, usability, kompatibilitas, keamanan dasar, performa termasuk `PRF-06`) | *Load* penuh/*stress*, dan *recovery testing* tidak dilakukan (di luar izin); load test ringan (`PRF-06`) dilakukan dengan izin tambahan |
 | 9 | UAT | Selesai | Usability 11 responden, SUS 80,0; kriteria penerimaan (6.5); *sign-off* pemilik: `01-rencana-pengujian/bukti-signoff-permohonan.png`, `bukti-signoff-penerimaan.png` (balasan Faris Maulana, 29 Nov 2026) | Tanda tangan formal tidak diminta dosen; persetujuan berupa balasan email |
 | 10 | Otomatisasi | Selesai | Playwright `AUTO-01`–`03` dan 5 test case berbasis *keyword* (`keywords/keywords.ts`, `tests/keyword-driven.spec.ts`); Vitest 136 test; hasil 5 dari 5 lulus (5 Des 2026): `05-bukti-pengujian/automation-whitebox/RUN-keyword-driven.png` | *Keyword* `RemoveFromCart`, `StartCheckout`, `CheckOrderCode` belum dikodekan (checkout di luar izin) |
 | 11 | Regresi | Selesai | `AUTO-01`–`03` dua kali; uji ulang pada kode terbaru; *retest* `CNT-01` setelah pemilik memperbaiki `INC-02` (4 Des 2026, Verified) | *Retest* temuan lain dilakukan setelah pemilik memperbaikinya |
 | 12 | API Testing | Selesai (lingkup izin) | Test *route handler* (checkout, promo, orders, webhook, messages) dan uji API live baca-saja dengan `curl` pada 3 Desember 2026 (`/api/orders/ABC-0000` 404, `/api/promo/validate` kode palsu ditolak dan `PROMO11` diterima; bukti `05-bukti-pengujian/automation-whitebox/API-live_curl-promo-orders.png`) | Skrip `rizzflow-api-live.spec.ts` belum dijalankan; uji API lain pada situs live (checkout, webhook) di luar izin |
-| 13 | Performa | Selesai (lingkup izin) | Lighthouse (3 kali), *Slow 4G*, ukuran jaringan (`PRF-01`–`05`) | Uji beban (mis. JMeter) tidak dilakukan (izin) |
-| 14 | Keamanan | Selesai (lingkup izin) | `SEC-01`–`03`, white box (`W-01`, `W-03`, `W-05`, `W-13`), `npm audit`, pemetaan OWASP | Tidak ada *penetration test* aktif (izin) |
-| 15 | Manajemen Bug | Selesai | `04-laporan-defect/` (severity, prioritas, siklus hidup, langkah reproduksi, saran) | 20 temuan *New*; `INC-02` sudah *Verified* (4 Des 2026); sisanya berlanjut setelah pemilik menindaklanjuti |
+| 13 | Performa | Selesai (lingkup izin) | Lighthouse (3 kali), *Slow 4G*, ukuran jaringan (`PRF-01`–`05`); load test ringan `PRF-06` (30 permintaan/menit, izin tambahan, 10 Des 2026, Pass) | Uji beban penuh (mis. JMeter berskala besar) tidak dilakukan (izin) |
+| 14 | Keamanan | Selesai (lingkup izin) | `SEC-01`–`04` (termasuk `SEC-04` dengan kode uji `KST-2437`, izin tambahan, 10 Des 2026 — Fail, `INC-11`), white box (`W-01`, `W-03`, `W-05`, `W-13`), `npm audit`, pemetaan OWASP | Tidak ada *penetration test* aktif (izin) |
+| 15 | Manajemen Bug | Selesai | `04-laporan-defect/` (severity, prioritas, siklus hidup, langkah reproduksi, saran) | 21 temuan *New*; `INC-02` sudah *Verified* (4 Des 2026); sisanya berlanjut setelah pemilik menindaklanjuti |
 | 16 | Dokumentasi Pengujian | Selesai | README (rencana, kriteria masuk/keluar, jadwal, risiko, keterlacakan, laporan), Excel, bukti | Bukti gambar lengkap untuk seluruh test case yang dieksekusi (Bagian 10) |
 
-**Kesimpulan penilaian:** semua 16 modul sudah punya padanan pekerjaan di repositori. Semua modul berstatus Selesai atau Selesai (lingkup izin); bagian yang tidak dikerjakan di sana (uji beban, *stress*, transaksi nyata, *penetration test*, API *live* untuk checkout dan webhook) dilarang oleh izin tertulis pemilik dan dicatat sebagai batasan. Seluruh 16 modul kini berstatus Selesai atau Selesai (lingkup izin); modul 9 (UAT) dilengkapi bukti *sign-off* berupa balasan email pemilik.
+**Kesimpulan penilaian:**
+
+* Semua 16 modul sudah punya padanan pekerjaan di repositori — berstatus Selesai atau Selesai (lingkup izin).
+* Bagian yang tidak dikerjakan (uji beban penuh/*stress*, transaksi nyata, *penetration test*, API *live* checkout/webhook) dilarang izin tertulis pemilik, dicatat sebagai batasan.
+* Modul 9 (UAT): dilengkapi bukti *sign-off* balasan email pemilik.
+* Modul 13 & 14: dilengkapi `PRF-06` (load test ringan) dan `SEC-04` (cek pesanan, kode uji asli) — dieksekusi 10 Desember 2026 dengan izin tertulis tambahan.
