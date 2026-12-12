@@ -2,14 +2,6 @@
 
 Laporan pengujian untuk aplikasi web **RizzFlow** (`https://rizzflow-theta.vercel.app/`). Semua ada di README ini — **tidak memakai dokumen Word terpisah**.
 
-* Standar: ISO/IEC/IEEE 29119-5:2024 (*keyword-driven testing*).
-* Cakupan: perencanaan → desain *test case* → eksekusi (*black-box*, *non-functional*, *white-box*) → katalog temuan → validasi praktisi QA.
-* Alur mengikuti 4 tahap modul perkuliahan (lihat Bagian 3).
-
-> Versi 1.9 — 10 Desember 2026 (`SEC-04` dieksekusi dengan kode uji `KST-2437`, hasil Fail/`INC-11`; `PRF-06` load test ringan, hasil Pass; keduanya atas izin tertulis tambahan pemilik). Versi 1.8 — 4 Desember 2026 (uji ulang `CNT-01` Pass; `INC-02` Verified). Versi 1.6 — 28 November 2026. Hasil white box dijalankan ulang pada kode terbaru unggahan pemilik (22 November 2026).
-
----
-
 ## 1. Informasi Proyek & Tim
 
 * **Objek Uji:** Website RizzFlow — `https://rizzflow-theta.vercel.app/`
@@ -362,3 +354,28 @@ Kolom *Status & Bukti* pada Excel hanya menyebut berkas yang benar-benar ada di 
 Berkas bukti memakai penamaan `<ID>_<keterangan>.png`. Catatan eksekusi langsung pada situs *live* oleh Dhemes ada di `05-bukti-pengujian/evidence/hasil_dhemes.md` dan memakai penomoran awal untuk `CRT`, `ACC`, dan `SEC`; tabel pemetaannya ada di bagian atas berkas itu. Berkas `*_lokal`, `evidence-*`, dan `SVC-*`/`NAV-*` berasal dari instans lokal atau terminal otomasi.
 
 ---
+
+
+
+## Referensi Standar & Jurnal Pengujian (IEEE 2022–2026)
+
+Seluruh perencanaan, desain skenario, eksekusi pengujian fungsional maupun non-fungsional, otomatisasi uji, serta pelaporan cacat (*defect report*) pada proyek pengujian aplikasi **RizzFlow** mengacu pada standar dan publikasi ilmiah IEEE berikut:
+
+1. **ISO/IEC/IEEE 29119-1:2022** — *Software and systems engineering — Software testing — Part 1: General concepts* (IEEE, 2022)  
+   Digunakan sebagai acuan kosakata baku pengujian, kerangka *risk-based testing*, serta struktur dokumentasi artefak uji fungsional maupun non-fungsional.  
+   - **IEEE Xplore:** https://ieeexplore.ieee.org/document/9698145  
+   - **DOI:** https://doi.org/10.1109/IEEESTD.2022.9698145  
+
+2. **ISO/IEC/IEEE 29119-5:2024** — *Software and systems engineering — Software testing — Part 5: Keyword-driven testing* (IEEE, 2024)  
+   Digunakan sebagai acuan struktur langkah aksi (*action/keyword*) dan verifikasi hasil pada pengujian otomatis *end-to-end* (*E2E testing*) menggunakan Playwright.  
+   - **IEEE Xplore:** https://ieeexplore.ieee.org/document/10806546  
+   - **DOI:** https://doi.org/10.1109/IEEESTD.2024.10806546  
+
+3. **P. Weichbroth**, *"Usability of Mobile Applications: A Consolidated Model,"* **IEEE Access**, vol. 12, pp. 62378–62391, 2024 *(Open Access)*  
+   Digunakan sebagai acuan dimensi dan atribut evaluasi kegunaan (*usability testing*), efektivitas navigasi antarmuka, serta pengalaman pengguna dalam mendukung pengujian responsivitas dan kuesioner *System Usability Scale* (SUS).  
+   - **DOI:** https://doi.org/10.1109/ACCESS.2024.3395528  
+
+4. *"Mutation Testing in Practice: Insights From Open-Source Software Developers,"* **IEEE Transactions on Software Engineering**, vol. 50, no. 5, pp. 1130–1143, 2024  
+   Digunakan sebagai acuan evaluasi kecukupan *test suite* (*test adequacy*) dan efektivitas deteksi cacat kode pada penyusunan pengujian unit (*white-box unit testing*) menggunakan Vitest.  
+   - **IEEE Computer Society:** https://www.computer.org/csdl/journal/ts/2024/05/10472898/1VpY3do6cyA  
+   - **IEEE Xplore (PDF):** https://ieeexplore.ieee.org/iel7/32/10531114/10472898.pdf
