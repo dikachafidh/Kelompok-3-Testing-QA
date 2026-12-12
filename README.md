@@ -1,12 +1,11 @@
 # Laporan Pengujian Perangkat Lunak (QA) — Website RizzFlow
 
-Laporan pengujian untuk aplikasi web **RizzFlow** (`https://rizzflow-theta.vercel.app/`). Semua ada di README ini — **tidak memakai dokumen Word terpisah**.
+Laporan pengujian untuk aplikasi web **RizzFlow** (`https://rizzflow-theta.vercel.app/`).
 
 ## 1. Informasi Proyek & Tim
 
 * **Objek Uji:** Website RizzFlow — `https://rizzflow-theta.vercel.app/`
 * **Pemberi Izin:** Faris Maulana (pemilik RizzFlow). Izin tertulis via email 22 November 2026, berlaku sampai 1 Januari 2027 (bukti: `01-rencana-pengujian/`).
-* **Standar:** ISO/IEC/IEEE 29119-5:2024 (*Keyword-Driven Testing*), tanpa klaim *conformance* terhadap klausul 7. Karakteristik mutu mengacu ISO/IEC 25010.
 * **Mata Kuliah / Dosen:** Testing dan QA Perangkat Lunak — Asep Erlan Maulana, S.Kom., M.Kom. — Universitas Pamulang, 2026.
 * **Narasumber QA:** Maulida Rizki (QA Engineer, perbankan, 3 tahun pengalaman).
 * **Tim (Kelompok 3):**
@@ -356,26 +355,26 @@ Berkas bukti memakai penamaan `<ID>_<keterangan>.png`. Catatan eksekusi langsung
 ---
 
 
+## Referensi Standar Pengujian (ISO/IEC/IEEE 2022–2026)
 
-## Referensi Standar & Jurnal Pengujian (IEEE 2022–2026)
-
-Seluruh perencanaan, desain skenario, eksekusi pengujian fungsional maupun non-fungsional, otomatisasi uji, serta pelaporan cacat (*defect report*) pada proyek pengujian aplikasi **RizzFlow** mengacu pada standar dan publikasi ilmiah IEEE berikut:
+Seluruh perencanaan, desain skenario, eksekusi pengujian fungsional maupun non-fungsional, otomatisasi uji, verifikasi dan validasi, serta pelaporan cacat (*defect report*) pada proyek pengujian aplikasi **RizzFlow** mengacu pada dokumen standar resmi ISO/IEC/IEEE dan IEEE berikut:
 
 1. **ISO/IEC/IEEE 29119-1:2022** — *Software and systems engineering — Software testing — Part 1: General concepts* (IEEE, 2022)  
-   Digunakan sebagai acuan kosakata baku pengujian, kerangka *risk-based testing*, serta struktur dokumentasi artefak uji fungsional maupun non-fungsional.  
+   Digunakan sebagai acuan kosakata baku pengujian perangkat lunak, prinsip *risk-based testing*, pembagian level dan tipe uji (fungsional & non-fungsional), serta struktur dokumentasi artefak pengujian.  
    - **IEEE Xplore:** https://ieeexplore.ieee.org/document/9698145  
    - **DOI:** https://doi.org/10.1109/IEEESTD.2022.9698145  
 
 2. **ISO/IEC/IEEE 29119-5:2024** — *Software and systems engineering — Software testing — Part 5: Keyword-driven testing* (IEEE, 2024)  
-   Digunakan sebagai acuan struktur langkah aksi (*action/keyword*) dan verifikasi hasil pada pengujian otomatis *end-to-end* (*E2E testing*) menggunakan Playwright.  
+   Digunakan sebagai acuan struktur langkah aksi (*action/keyword*) dan verifikasi hasil (*expected vs. actual result*) pada pengujian otomatis *end-to-end* (*E2E testing*) menggunakan Playwright.  
    - **IEEE Xplore:** https://ieeexplore.ieee.org/document/10806546  
    - **DOI:** https://doi.org/10.1109/IEEESTD.2024.10806546  
 
-3. **P. Weichbroth**, *"Usability of Mobile Applications: A Consolidated Model,"* **IEEE Access**, vol. 12, pp. 62378–62391, 2024 *(Open Access)*  
-   Digunakan sebagai acuan dimensi dan atribut evaluasi kegunaan (*usability testing*), efektivitas navigasi antarmuka, serta pengalaman pengguna dalam mendukung pengujian responsivitas dan kuesioner *System Usability Scale* (SUS).  
-   - **DOI:** https://doi.org/10.1109/ACCESS.2024.3395528  
+3. **ISO/IEC/IEEE 15288:2023** — *Systems and software engineering — System life cycle processes* (IEEE, 2023)  
+   Digunakan sebagai kerangka proses teknis **Verifikasi (*Verification*)** dan **Validasi (*Validation*)** dalam siklus hidup sistem perangkat lunak untuk memastikan aplikasi RizzFlow memenuhi spesifikasi teknis serta kebutuhan pengguna akhir.  
+   - **IEEE Xplore:** https://ieeexplore.ieee.org/document/10123367  
+   - **DOI:** https://doi.org/10.1109/IEEESTD.2023.10123367  
 
-4. *"Mutation Testing in Practice: Insights From Open-Source Software Developers,"* **IEEE Transactions on Software Engineering**, vol. 50, no. 5, pp. 1130–1143, 2024  
-   Digunakan sebagai acuan evaluasi kecukupan *test suite* (*test adequacy*) dan efektivitas deteksi cacat kode pada penyusunan pengujian unit (*white-box unit testing*) menggunakan Vitest.  
-   - **IEEE Computer Society:** https://www.computer.org/csdl/journal/ts/2024/05/10472898/1VpY3do6cyA  
-   - **IEEE Xplore (PDF):** https://ieeexplore.ieee.org/iel7/32/10531114/10472898.pdf
+4. **IEEE Std 1012-2024** — *IEEE Standard for System, Software, and Hardware Verification and Validation* (IEEE, 2025)  
+   Digunakan sebagai acuan pelaksanaan aktivitas verifikasi dan validasi perangkat lunak di tiap tahapan pengujian (*unit testing* Vitest, *integration*, *system*, hingga *acceptance testing*) beserta pelaporan hasil evaluasi kualitas.  
+   - **IEEE Xplore:** https://ieeexplore.ieee.org/document/11134780  
+   - **DOI:** https://doi.org/10.1109/IEEESTD.2025.11134780
